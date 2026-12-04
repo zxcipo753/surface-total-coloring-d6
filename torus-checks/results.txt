@@ -1,0 +1,27 @@
+torus-checks/check_five_clique.py
+Labeled rotations, toroidal face-length profiles, repeated-boundary rotations: (7776, {(3, 3, 3, 3, 8): 150, (3, 3, 3, 4, 7): 120, (3, 3, 4, 4, 6): 120, (3, 3, 4, 5, 5): 60, (4, 4, 4, 4, 4): 12}, 390)
+Five-tuples of lists with / without three representatives: (161045, 6)
+Stacked annulus cap colorings: {'different': 2232, 'equal': 744}
+torus-checks/check_signed_old_pairs.py
+Unicyclic boundary classes: {(False, False): 64, (False, True): 64, (True, False): 256, (True, True): 256}
+Old-pair offer tables: 1440
+Three fixed offers and four alternating-label offers: [[(0, 1), (1, 0)], [(1, 2), (2, 1)]]
+torus-checks/check_four_pair_menus.py
+Local rows and ordered row-pair outcomes: (84, {'safe': 5856, 3: 1128, 2: 72})
+Four-label two-choice systems: 81
+Menu choices preserving unique neighbors: {'safe': 5856, 'both sites unique': 1152, 'all three predecessors forceable': 48}
+torus-checks/check_double_release_transfers.py
+Compressed two-edge relations: 5400 {5: 780, 7: 596, 10: 780, 11: 256, 13: 256, 14: 596, 15: 2136}
+Cycles with verified edge witnesses: {'one double release': 275, 'multiple double releases': 2225}
+torus-checks/check_leaf_cycle.py
+Admissible local tables, reachable states, closed products: (3000, 756, 2100)
+torus-checks/check_leaf_traces.py
+Local ordered-trace tables and unbounded reachability tests: (12000, 60)
+torus-checks/check_hosts.py
+Verified stored nonregular five-chromatic toroidal hosts (order, contains K5): {(8, True): 4, (9, False): 4, (9, True): 4, (10, False): 4, (10, True): 4, (11, False): 4, (11, True): 4, (12, False): 4, (12, True): 4, (13, False): 2, (13, True): 4}
+projective-checks/check_two_centers.py
+Two-center star geometries: 52 canonical point assignments: 979 signed leaf matchings: 52154
+projective-checks/check_adjacent_centers.py
+Consecutive releases: geometries 11 assignments 164 signed matchings 4683
+verification/clique/verify_clique.py
+187 verified representatives; 115817 extendible, 1832 excluded by capacity, 117649 labelled boundaries.

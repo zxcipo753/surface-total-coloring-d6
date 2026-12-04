@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,needspace}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{26,65,96}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={Total eight-coloring of toroidal graphs of maximum degree at most six},pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={total coloring, toroidal graphs, graph embeddings, edge lists}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1.7em}
+\title{Total eight-coloring of toroidal graphs\\of maximum degree at most six}
+\author{Peiwei Wu\thanks{\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}.}
+\and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}.
+\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}.}}
+\date{5 December 2026 \enspace$\cdot$\enspace Version 3.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite simple graph embeddable on the torus with maximum degree at most six admits a total coloring with eight colors. This settles the degree-six case of the Total Coloring Conjecture on the torus, including nonregular five-chromatic graphs. If the graph contains a five-clique but no six-clique, deleting two vertices of the five-clique makes the entire graph four-colorable. In the remaining case we use four protected edge matchings and minimize a vertex deletion set off the marked vertices. Its adjacent vertices form disjoint pairs. At a stalled coloring step the dependencies among the pairs contain a directed cycle whose color choices are consistent. The crucial case is a leaf of a tree of cycles, where the minimum deletion property confines the exterior point labels to two colors.
+\end{abstract}
+\noindent\textbf{Keywords.} Total coloring, toroidal graphs, vertex coloring, graph embeddings.\\
+\textbf{2020 Mathematics Subject Classification.} Primary 05C15. Secondary 05C10.\\
+\textbf{Version DOI.} \href{https://doi.org/10.5281/zenodo.24848333}{10.5281/zenodo.24848333}.
+
+\section{Introduction}
+A total coloring assigns colors to both vertices and edges of a graph. Adjacent vertices, edges sharing a vertex, and each edge and either endpoint must receive different colors. The Total Coloring Conjecture of Behzad and Vizing predicts that \(\Delta(G)+2\) colors suffice for every finite simple graph \(G\).
+\begin{theorem}\label{main}
+Every finite simple toroidal graph \(G\) with \(\Delta(G)\leq 6\) admits a total coloring with eight colors.
+\end{theorem}
+For toroidal graphs of large maximum degree, Zhao proved a bound of \(\Delta+2\) from degree eight~\cite{zhao}. At degree six the previous version of this series treated all six-regular toroidal graphs, their subgraphs, and the graphs of chromatic number at least six~\cite[Proposition 9.1]{projective}. The four-colorable and six-clique cases were already known in this series~\cite{surface}. A nonregular five-chromatic graph can fall outside all those classes. Cutting the torus along an essential simple closed curve produces two boundary circles. A planar four-coloring after the cut need not assign the same color to the two copies of a vertex.
+
+We use the topology of the torus in two places. A five-clique cuts it into disks, which allow three chosen neighbors of the clique to be assigned distinct colors. In a graph without a five-clique we use the four marked matchings supplied by the toroidal decomposition of~\cite{projective}. Thereafter the argument is local to the marked graph. It permits an unbounded number of vertices to be deleted before four-coloring the remaining vertices. The extension for adjacent deleted vertices is shared with the authors' companion work on graphs without a \(K_6\) minor~\cite{companion}. We include the argument here with the toroidal hypotheses at both points of application. Theorem~\ref{main} also applies to toroidal hosts containing a \(K_6\) minor.
+
+\section{A five-clique in an arbitrary torus embedding}
+\begin{lemma}\label{clique}
+Let \(K\) be a five-clique of a finite simple toroidal graph \(G\) with \(\Delta(G)\leq6\). If \(G\) has no six-clique, two vertices of \(K\) can be deleted to make \(G\) four-colorable.
+\end{lemma}
+\begin{proof}
+Restrict a torus embedding of \(G\) to \(K\). A closed regular neighborhood of \(K\) has genus one, since capping it gives an orientable surface carrying the nonplanar graph \(K\). If the complement of the neighborhood has \(d\) components, total genus \(g\) and \(b\) boundary circles, additivity of Euler characteristic gives \(0=2d-2g-2b\). Every component has a boundary circle, so \(d=b\) and \(g=0\). The complement consists of disks. The facial boundary walks of \(K\) may repeat vertices.
+
+Call a vertex outside \(K\) adjacent to \(K\) an exterior neighbor. Any three distinct exterior neighbors can be given three distinct specified colors in a four-coloring of \(G-K\). In each occupied disk follow one incident edge from each selected vertex to the boundary of the regular neighborhood. These disjoint access arcs have distinct boundary ends, even when some of the original edges meet the same vertex of \(K\). A new capping disk allows the selected boundary ends in that face to be joined as a clique of order at most three. Contract the access arcs and suppress parallel edges. The resulting graph is planar. Four-color it and permute its colors to match the specifications. Apply the Four Color Theorem independently in all disks~\cite{4ct}. No edge of \(G-K\) joins different disks.
+
+Each vertex of \(K\) has at most two exterior neighbors. After coloring \(G-K\), its list of available colors on \(K\) has size at least two. If the union of the five lists has size at least three, some three lists have distinct representatives. Indeed, three lists can be chosen with union of size at least three, and any one or two of them satisfy Hall's inequalities. Give their representatives to the three corresponding vertices and delete the other two.
+
+A clique vertex with at most one exterior neighbor has a list of size at least three. In the remaining case each has exactly two exterior neighbors. If there were only two distinct exterior neighbors in total, either would complete \(K\) to a six-clique. Choose three and give them distinct colors as above. A union of only two available colors would force every clique list to be the same pair and every exterior neighbor to use one of the other two colors. This contradicts the three distinct exterior colors.
+\end{proof}
+
+For a six-clique the same regular-neighborhood argument makes its exterior planar. Its exterior therefore has a total eight-coloring by the four-colorable theorem of~\cite{surface}, and the coloring extends across the clique by~\cite[Lemma 5.1]{surface}. For a five-clique and no six-clique, Lemma~\ref{clique} and the two-deletion extension of~\cite[Lemma 8.1]{projective} give a total eight-coloring. Thus we may assume that \(G\) contains no five-clique.
+
+\section{The marks and a minimum deletion set}\label{section:roots}
+Use four protected colors and four disjoint inner colors \(P=\{0,1,2,3\}\). A marked decomposition consists of four edge-disjoint matchings, one for each protected color, and the spanning residual graph \(Q\) of the other edges. Call the matching edges \emph{retained} and the edges of \(Q\) \emph{old}. Require \(\Delta(Q)\leq3\). Each vertex of \(W=\{v:d_Q(v)=3\}\) has a protected point color absent from its incident matchings. Adjacent marked vertices have distinct colors.
+\begin{proposition}[Toroidal marked decomposition, {\cite[Proposition 2.1]{projective}}]\label{mark}
+Every finite simple toroidal graph of maximum degree at most six has a marked decomposition.
+\end{proposition}
+Point colors in the sequel are vertex colors. A retained edge whose protected color is used at its endpoint must be \emph{released} and receive an inner color. The choices are linked because two adjacent deleted vertices can themselves be joined by an old edge.
+
+Choose a set \(X\subseteq V(G)-W\) of minimum size for which \(D=G-(W\cup X)\) is four-colorable. Among the minimizers minimize \(e(G[X])+|E(X,W)|\). Fix an inner four-coloring of \(D\). In every such coloring each \(x\in X\) has a neighbor of each inner hue in \(D\).
+\begin{lemma}\label{contact}
+Each \(x\in X\) has at most one neighbor in \(W\cup X\).
+\end{lemma}
+\begin{proof}
+Four different colored neighbors allow at most two other neighbors. Suppose \(x\) has two. Freeze \(S=W\cup(X-\{x\})\). For any of its four distinctly colored neighbors \(y\) in \(G-S\), give \(x\) the color of \(y\) and leave \(y\) vacant. The change in the contact count is \(d_S(y)-d_S(x)\), so \(d_S(y)\geq2\). The new vacancy must also see all four hues. Thus \(d_S(y)=2\) and the contact count stays minimal. With \(S\) fixed the move can be repeated along every walk from \(x\) in \(G-S\). Its entire component is four-regular. A four-coloring of that component would save a deletion, since the other components are colored. Brooks' theorem therefore makes the component a five-clique~\cite{brooks}, a contradiction.
+\end{proof}
+The components of \(G[X]\) are singletons or pairs, which we call \emph{groups}. Their vertices are \emph{roots}. A paired root has no neighbor in \(W\). For any independent \(U\subseteq X\) and \(i\in P\), there are at least \(|U|\) different neighbors of \(U\) of color \(i\) in \(D\). Erasing those neighbors and giving all of \(U\) color \(i\) otherwise saves a deletion. In particular,
+\begin{equation}\label{unique}
+\parbox{0.82\linewidth}{An exterior site cannot be the unique neighbor of its hue at two roots in different groups.}
+\end{equation}
+
+A singleton requests all four inner labels as alternative representatives in \(D\). At a retained pair \(xy\), let \(y\) request all four. Release \(xy\) and give its protected color to \(x\). The point \(y\) will take the protected color of its eventual retained representative edge, which differs from the original color of \(xy\). At an old pair, distribute the four different requests, two to each endpoint, by Section~\ref{section:menus}. The requesters of any one label are independent, so Hall's theorem gives them different representative vertices in \(D\). Match independently for the four labels, whose images are disjoint. Each group thus owns four distinct exterior sites and no site is owned by two groups. At a singleton discard a candidate retained edge if its color is forbidden by a neighboring mark. At most one is discarded. Old candidate edges are kept for the subsequent count.
+
+\input{torus-signed-preparation}
+\input{torus-pair-extension}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A graph with a five-clique has the required coloring by Section~2. For a graph without a five-clique, combine the marked decomposition of Proposition~\ref{mark} with the extension in Proposition~\ref{cliquefree}. Color different connected components independently.
+\end{proof}
+
+\section*{Computational verification}
+Two finite predicates occur in the extension. The signed move on a tight cycle tests 640 combinations of two triples, inputs and signs. The representative calculation tests \(84^2=7056\) ordered rows, with outcomes \(5856,1152,48\) in the three cases of Lemma~\ref{menus}. The programs in the accompanying source recompute both predicates. Lean~4.35.0 verifies the signed move, the bipartition rule for a released two-edge path and the identity of a cycle of bijections under the leaf hypotheses. The last statement uses induction on an arbitrary-length walk. The deduction of these hypotheses from the embedded graph and the full total-coloring theorem are mathematical proofs in the text.
+
+Two independent checks concern the leaf argument. The first composes the two-state relations until no new reachable state appears. The second follows the two ordered hues of a possible fixed-point-free transfer through bijections alone. It tests 12000 local tables and 60 reachability problems, admitting arbitrary cycle lengths in each. As checks on the toroidal application, the source also enumerates the 462 labeled orientable rotation systems of \(K_5\) having genus one and verifies explicit total colorings on 42 nonregular five-chromatic toroidal examples. The proofs of Lemma~\ref{clique} and Theorem~\ref{main} apply at arbitrary order.
+
+\Needspace{9\baselineskip}
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng authored the projective-plane and surface results on which this work builds and identified the nonregular five-chromatic toroidal case as the research question. Qian Peng handles correspondence. OpenAI Codex developed the toroidal five-clique reduction, adapted and checked the paired-root construction from the companion work, implemented finite checks, searched the literature and prepared the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{alon} N.~Alon, Combinatorial Nullstellensatz, \emph{Combin. Probab. Comput.} \textbf{8} (1999), 7--29. \href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
+\bibitem{brooks} R.~L. Brooks, On colouring the nodes of a network, \emph{Proc. Cambridge Philos. Soc.} \textbf{37} (1941), 194--197. \href{https://doi.org/10.1017/S030500410002168X}{doi:10.1017/S030500410002168X}.
+\bibitem{4ct} N.~Robertson, D.~Sanders, P.~Seymour and R.~Thomas, The four-colour theorem, \emph{J. Combin. Theory Ser. B} \textbf{70} (1997), 2--44. \href{https://doi.org/10.1006/jctb.1997.1750}{doi:10.1006/jctb.1997.1750}.
+\bibitem{surface} P.~Wu and Q.~Peng, Total eight-colorings of four-colorable graphs on the projective plane and the torus, version 1.0.0 (2026). \href{https://doi.org/10.5281/zenodo.24837190}{Zenodo 24837190}.
+\bibitem{projective} P.~Wu and Q.~Peng, Total coloring of graphs on the projective plane, version 2.0.0 (2026). \href{https://doi.org/10.5281/zenodo.24846368}{Zenodo 24846368}.
+\bibitem{triangle} P.~Wu and Q.~Peng, Total eight-coloring of triangle-free graphs of maximum degree at most six (2026). \href{https://doi.org/10.5281/zenodo.24847202}{Zenodo 24847202}.
+\bibitem{companion} P.~Wu and Q.~Peng, Total eight-coloring of \(K_6\)-minor-free graphs of maximum degree at most six, companion manuscript (2026).
+\bibitem{zhao} Y.~Zhao, On the total coloring of graphs embeddable in surfaces, \emph{J. London Math. Soc.} \textbf{60} (1999), 333--343. \href{https://doi.org/10.1112/S0024610799007668}{doi:10.1112/S0024610799007668}.
+\end{thebibliography}
+\end{document}

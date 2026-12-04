@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the versioned preprint below."
-title: "Total coloring of graphs on the projective plane"
+title: "Total eight-coloring of toroidal graphs of maximum degree at most six"
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -13,14 +13,14 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-version: 2.0.0
+version: 3.0.0
 date-released: 2026-12-05
-doi: "10.5281/zenodo.24846368"
-url: "https://doi.org/10.5281/zenodo.24846368"
+doi: "10.5281/zenodo.24848333"
+url: "https://doi.org/10.5281/zenodo.24848333"
 repository-code: "https://github.com/zxcipo753/surface-total-coloring-d6"
 preferred-citation:
   type: unpublished
-  title: "Total coloring of graphs on the projective plane"
+  title: "Total eight-coloring of toroidal graphs of maximum degree at most six"
   authors:
     - family-names: Wu
       given-names: Peiwei
@@ -29,6 +29,6 @@ preferred-citation:
       given-names: Qian
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  version: 2.0.0
-  doi: "10.5281/zenodo.24846368"
-  url: "https://doi.org/10.5281/zenodo.24846368"
+  version: 3.0.0
+  doi: "10.5281/zenodo.24848333"
+  url: "https://doi.org/10.5281/zenodo.24848333"

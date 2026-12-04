@@ -1,0 +1,29 @@
+name = "PlanarTotal"
+version = "0.1.0"
+defaultTargets = ["PlanarTotal"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "PlanarTotal"
+roots = ["DenseWindow", "MaximalKempe", "TriangleRefill", "RimRotation", "SelectedRim", "RotateBlank", "DisjointRims", "BlankAssignments", "RankedFrames", "TrianglePivot", "ContactSpacing", "ExteriorKempe", "PortSelection", "CirclePorts", "Pentagon", "Propagation", "SaturatedRing", "Simultaneous", "SubcubicDensity",
+  "Closure.FirstTarget", "Closure.FiveLinks", "Closure.PentagonContacts", "Closure.Chains",
+  "Closure.Explosion", "Closure.GraphFilling", "Closure.Carriers", "Closure.Colourful",
+  "Closure.Transversal", "Closure.PartDensity", "Closure.ListPeeling", "Closure.ListCore",
+  "Closure.CycleCore", "Closure.RimLists", "Closure.ResidualPalette", "Closure.LineRim",
+  "Closure.PureRim", "Closure.ConnectedResidual", "Closure.Residual", "Closure.MarkedPartial",
+  "Closure.Assembly", "RetagRotation", "TriangleIsolation", "MarkedRotations", "Closure.OptionDirections",
+  "Closure.SelectionNetwork", "Closure.SpokeGeometry", "GenuineLinks", "Closure.FullDirections",
+  "Closure.DoubleExclusions", "Closure.PhysicalOptions", "Closure.FullPentagon", "RimEscape", "LinkConcentration",
+  "TriangleInsertion", "Closure.TerminalRoutes", "Closure.PhysicalNetwork", "Closure.RimContacts",
+  "Closure.SingleFamily", "Closure.FamilyWindows", "Closure.FamilyPentagon", "OddRimGap", "KempeTransport",
+  "BalancedEscape", "PreparedRims", "ProtectedTriangles", "Closure.IncidenceTable", "Closure.WindowSelection",
+  "Closure.WindowOccupancy", "Closure.ActualIncidence", "Closure.CanonicalSelection", "SubfamilyMarks",
+  "DoubleReinsertion", "MinimalFamily", "DoubleContacts", "DoubleContactReduction", "CriticalFamily",
+  "CriticalPrograms", "Closure.PentagonSelection", "Closure.AuxiliaryPrograms", "Closure.DoublePlan",
+  "Closure.PentagonPlan", "Closure.DensePlan", "Closure.SparseGap", "Closure.SparsePlan",
+  "PhysicalReadout", "CriticalSelection", "UtilityMinor", "Closure.PhysicalPins", "EightTotal",
+  "Closure.Audit.TargetScope", "Closure.Audit.ScopeExamples", "Closure.Audit.VerifiedConclusion"]

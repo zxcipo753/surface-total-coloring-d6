@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage{tikz}
+\usepackage[letterpaper,left=1in,right=1in,top=.86in,bottom=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total eight-colorings of four-colorable graphs on the projective plane and the torus},pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={total coloring, projective plane, torus, graph subdivisions, independent transversals}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TK}{\mathop{\rm TK}\nolimits_{3,3}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\col}{\chi^{\prime\prime}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Total eight-colorings of four-colorable graphs\\on the projective plane and the torus}
+\author{\href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}
+\qquad \href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}\thanks{ORCID identifiers are \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669} (Wu) and \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485} (Peng). Corresponding author, Qian Peng, \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite simple four-colorable graph of maximum degree at most six on the projective plane or the torus admits a total eight-coloring, with no restriction on the embedding. More generally, it suffices that the graph contain no two vertex-disjoint subdivisions of \(K_{3,3}\). In an extremal partial edge-coloring, this packing condition leaves at most two odd cycles whose rotations must be coordinated before a Kempe exchange. In the independent transversal argument, the only short pairs that can exceed the usual count form Petersen graphs. Their total contribution fits within the strict transversal bound. A six-clique extension also covers every graph of maximum degree at most six on either surface that contains \(K_6\). On the projective plane the case left by these results has chromatic number five.
+\end{abstract}
+\noindent\textbf{Keywords.} Total coloring, projective plane, torus, subdivisions, independent transversals.\\
+\textbf{MSC 2020.} 05C15, 05C10, 05C70.
+
+\section{Introduction}
+A total coloring assigns colors to the vertices and edges of a graph. Adjacent vertices, incident edges, and an edge and either of its endpoints must receive distinct colors. Write \(\col(G)\) for the least number of colors required. All graphs in this paper are finite and simple. The Total Coloring Conjecture asks whether \(\col(G)\leq\Delta(G)+2\). Kostochka settled the general bound through maximum degree five \cite{kostochka}. Sanders and Zhao proved that nine colors suffice on the projective plane when the maximum degree is at most seven \cite{sanders}. For maximum degree six the conjectured bound is eight.
+
+Zhu obtained the eight-color bound for maximal planar graphs of maximum degree at most six \cite{zhu}. The planar theorem of Wu and Peng \cite{planar} applies more generally to four-colorable graphs containing no subdivision of \(K_{3,3}\). We write \(\TK\) for such a subdivision. An embedding on the projective plane can accommodate a \(\TK\), as can an embedding on the torus. What both surfaces exclude is a \emph{pair} of vertex-disjoint nonplanar subgraphs. We prove the following packing version of the coloring theorem.
+
+\begin{theorem}\label{thm:packing}
+If \(G\) is four-colorable, \(\Delta(G)\leq6\), and \(G\) contains no two vertex-disjoint \(\TK\)'s, then \(\col(G)\leq8\).
+\end{theorem}
+\begin{corollary}\label{cor:surface}
+Let \(G\) have maximum degree at most six and admit an embedding in the projective plane or the torus. If \(G\) is four-colorable or contains \(K_6\), then \(\col(G)\leq8\).
+\end{corollary}
+
+The two hypotheses in the corollary cover different chromatic ranges. Albertson and Hutchinson proved that every projective-planar graph without \(K_6\) is five-colorable \cite{ah}. Thus any projective-planar counterexample at degree six would have chromatic number exactly five. For a degree-six example of a five-critical graph, join \(K_2\) to \(C_5\). After a spoke is deleted, give its endpoints the same color and use two colors on the remaining four-vertex rim path and a fourth on the other pole. Deleting a rim or pole edge also permits four colors. Draw the pentagonal bipyramid in the sphere and add the edge between its poles across one rim edge. This single crossing can be resolved by a crosscap. Mohar constructed five-critical graphs of arbitrarily large edge-width on the projective plane \cite{mohar}. His construction concerns vertex coloring and carries its own degree parameters. The five-chromatic, \(K_6\)-free case at maximum degree six remains outside the conclusion of Corollary~\ref{cor:surface}.
+
+Two configurations explain the difference from the planar proof. An odd cycle may contain all of its distance-two chords, so an exchange can create a triangle on another cycle. We will choose a chord whose \emph{color} survives the exchange. Two pentagons can also be joined by a matching in Petersen order. Such a pair makes an extra contribution to a degree sum. Rather than eliminate the pair, we count how often it can occur and use the exact integer threshold for an independent transversal.
+
+\section{The partial coloring and its marks}\label{sec:foundation}
+We specify the parts of the construction in \cite{planar} used below. Give the six edge colors the order \(1<\dots<6\). Among proper partial edge-colorings maximize first the number of colored edges and then the sizes of the six color classes in order. At each vertex assign distinct missing colors to the ends of its uncolored edges, called \emph{blanks}. For a blank \(uv\) assigned colors \(a\) at \(u\) and \(b\) at \(v\), maximality forces \(a\ne b\) and an alternating \(a,b\)-path joining \(u\) and \(v\). Together with \(uv\) it forms an odd cycle \(R\), the \emph{rim}, with palette \(P(R)=\{a,b\}\). Write \(\F\) for the complete family of these rims. Subject to the preceding maxima choose the coloring and the assignments minimizing the number of triangular rims.
+
+Distinct rims are edge-disjoint, and two rims sharing a palette color are vertex-disjoint \cite[Lemma 2.1]{planar}. No exterior edge in either palette color meets a rim. On each rim we may choose a new blank and alternate the two colors along the remaining path in either order. The rotations on all rims can be chosen independently, preserve all color-class sizes, and preserve the family of rims when the missing endpoint colors are reassigned. Each triangular rim in the minimizing scheme is vertex-disjoint from every other rim, and each of its sites sees all four exterior colors \cite[Lemmas 3.1 and 3.2]{planar}. These statements hold on arbitrary graphs of maximum degree at most six.
+
+The colors in \(S=\{1,2,3,4\}\) are \emph{protected}. A rim with exactly one protected color (a \emph{single}) places a mark of that color at any site. A rim with two (a \emph{double}) places its two marks at consecutive sites in either order. Marks are compatible if no vertex receives two marks and the vertices marked with each particular color form an independent set. These conditions suffice for total coloring \cite[Proposition 2.2]{planar}. Indeed, retain the edges colored in \(S\) after rotation. The remaining graph \(Q\) has degree at most three, and every vertex of degree three in \(Q\) has a protected mark that is missing from its retained edges. Give these vertices their marks, and give the other vertices their colors from a proper vertex four-coloring on the complementary palette \(\{5,6,7,8\}\). Proposition 2.2 list-colors the edges of \(Q\) from that palette subject to the prescribed endpoint colors. This last step is where vertex four-colorability is used.
+
+\section{Preparing the Kempe exchange}\label{sec:rotation}
+Fix distinct colors \(p,h\). We prepare the rims of length at least five having precisely one of these colors in their palette. For such a rim \(D\), denote that color by \(r\), the other member of \(\{p,h\}\) by \(r'\), and the second rim color by \(c\). At a site \(u\), with neighbors \(v,w\) on \(D\), rotate \(D\) so that \(uv\) is blank with \(r\) reserved at \(u\), \(c\) at \(v\), and \(uw\) colored \(c\). A simultaneous choice is \emph{clean} when for every prepared rim the pair \(vw\) has neither active color \(p,h\) in the resulting coloring. A missing or blank chord counts as clean. The choice of which cyclic neighbor to call \(v\) can be fixed by orienting each rim once.
+
+\begin{lemma}\label{lem:clean}
+Under the hypotheses of Theorem~\ref{thm:packing}, a clean simultaneous choice exists.
+\end{lemma}
+\begin{proof}
+Whenever a distance-two chord is missing, choose that site. This remains clean under all other rotations. Every remaining rim \(D\) of length \(2k+1\) contains the square of its cycle. For \(k=2\) this would be a \(K_5\), excluded by four-colorability. For \(k\geq3\) the square contains a \(\TK\) supported on \(V(D)\). To see this, index the sites as \(v_i\) modulo \(2k+1\) and traverse the distance-two cycle in the order \(w_j=v_{2j}\). Use as branches
+\[
+ w_0,\ w_1,\ w_2,\ w_k,\ w_{k+1},\ w_{k+2}.
+\]
+The six arcs between successive branches and the three edges \(w_iw_{k+i}\) for \(i=0,1,2\) form the subdivision. In this order the two sides consist of the alternate branches.
+
+Among rims carrying \(p\) there can be at most one remaining rim, since their vertex sets are disjoint. The same holds for \(h\). Fix all rotations except those of these at most two rims. Independently choose their sites uniformly. Conditional on any choices on the other rims, the chord opposite a possible site of \(D\) is exterior to \(D\) and its color is independent of the rotation on \(D\). It cannot have color \(r\). The chords of color \(r'\) are a matching on the \(2k+1\) sites. The \(2k+1\) possible chords are distinct, so at most \(k\) choices are bad. The conditional probability of a bad choice is at most \(k/(2k+1)<1/2\). The same bound holds unconditionally for each remaining rim. Their union has probability strictly less than one, even when the two rims share sites or contain each other's chords.
+\end{proof}
+
+\begin{proposition}\label{prop:triangles}
+In the minimizing scheme every triangular rim has palette \(\{5,6\}\).
+\end{proposition}
+\begin{proof}
+Suppose a triangle \(T\) has a protected color. Choose \(p\in P(T)\), \(h\notin P(T)\) with \(p<h\), and write \(P(T)=\{p,q\}\). Apply Lemma~\ref{lem:clean} to the long rims. Delete the edges of \(T\) from the \(p,h\)-subgraph of this coloring. The three sites of \(T\) have degree one in the resulting graph of maximum degree two. Some component \(K\) meets \(T\) at a single site \(x\), since paths can pair up at most two of these three sites at a time. Denote the remaining sites by \(y,z\). Rotate \(T\) to leave \(xy\) blank with \(p\) reserved at \(x\), \(q\) at \(y\), and with \(xz,yz\) colored \(q,p\) respectively. The triangle is isolated from every other rim, so the prepared chords keep their colors. The component \(K\) is now a whole \(p,h\)-component.
+
+Switch \(p,h\) on \(K\), including the reservations at its vertices. The path starts with \(h\); odd length would increase the earlier class \(p\) at fixed cardinality of the partial coloring. It therefore has even length and all ranks are preserved. The blank \(xy\) ceases to be triangular, since its \(q\)-exit at \(x\) is \(xz\) and the edge \(yz\) still has color \(p\), whereas the reservation at \(x\) is now \(h\).
+
+Consider a formerly long blank. If its palette avoids \(p,h\), its two exits are unchanged. If its palette equals \(\{p,h\}\), its blank ends lie in the same alternating component and the switch preserves the path. In the remaining case its prepared blank \(uv\) retains the reservation \(c\) at \(v\) and edge \(uw\) of color \(c\). A new triangle would require the chord \(vw\) to have the new reservation at \(u\), one of \(p,h\). A clean chord cannot take either color in this switch. Thus no long blank becomes triangular, contradicting minimality.
+\end{proof}
+
+\section{Counting pentagons in the conflict graph}\label{sec:count}
+Assume compatible marks do not exist and take an inclusion-minimal incompatible subfamily \(\A\subseteq\F\). All its rims are protected and have length at least five by Proposition~\ref{prop:triangles}. We recall the surface-independent consequences of the mark construction in \cite[\S\S4--7]{planar}.
+Two rims sharing a protected color \(a\) can conflict through an edge joining their sites, called a \emph{genuine link}. Every such edge has a color \(h<a\) absent from the palettes at its ends. A contact with a rim carrying \(h\) rules out a genuine link of color \(h\) at that contact and its two cyclic neighbors. Contacts with two different rims carrying \(h\) have cyclic distance at least three. If all but at most one site of a rim send a genuine link of color \(h\), those links go to one rim with the same palette. Two links of a common color between equal-palette rims cannot have consecutive ends on both rims. These are Lemmas 4.1--4.3 and part (1) of Lemma 4.4 of \cite{planar}. For the last assertion, blank the two rim edges between the respective ends and move the link color onto them. The links can then be refilled in the two rim colors, increasing the number of colored edges.
+
+There is a subcubic conflict graph \(J\) with one part for each single \(U\) in \(\A\) and one vertex for each site of \(U\). A transversal chooses one site per single. An independent transversal extends to compatible marks on \(\A\) by \cite[Theorem 6.3 and Lemma 7.1]{planar}. We describe the incidences used in the degree count so that the effect of the surface is explicit. At a site of a single of protected color \(a\) there are three directions \(h\in S\setminus\{a\}\). An ordinary conflict in a direction comes either from sharing the site with a single carrying \(h\) or from a path through the Boolean constraints on doubles. The latter path starts with a genuine link of color \(h\). Each direction has at most one ordinary conflict. If a link leads directly to a single with the same protected color, the path ends at that single's site. A double can also contribute at most two excluded pairs of single options in total. These properties follow from the matching on the pins in \cite[\S6]{planar} and the two exclusions in \cite[Theorem 5.3]{planar}. The construction uses Proposition~\ref{prop:triangles} for the lower bound on rim lengths. Its link, contact, exclusion and Boolean extension lemmas use no embedding assumption. Part (2) of the earlier five-link lemma and the earlier union density bound will be replaced below.
+
+Fix a nonempty set \(\B\) of single parts and count only incidences within their induced subgraph \(J_{\B}\). Multiple descriptions of a conflict may overcount its degree. Write \(s\) for the number of pentagons, \(\ell\) for the number of longer parts, \(L\) for their total length, and \(N=5s+L\), \(r=s+\ell\).
+
+A pentagon \(U\) meeting a double contributes at most \(11\) to the degree sum. Indeed, all contacting doubles have protected palettes of size two among the three directions of \(U\), so any two share a color. Their contacts would have to be at distance at least three, which a pentagon does not allow. For the unique contacting double, the closed rim neighborhood of any contact suppresses links in both of its hues on at least three sites. No single bearing either hue can meet \(U\), by the same spacing rule. This leaves at most \(2+2+5\) ordinary incidences and two extra exclusions.
+
+For a pentagon \(U\) avoiding doubles, call a direction \emph{full} if all five sites have an ordinary incidence in that direction within \(\B\). Every direction contributes at most four incidences plus one for being full. Contact sites and link sites of the same direction cannot be consecutive, so in a full direction all five are of one type. Five contacts are on a single target rim by spacing. That rim has length at least seven, since two edge-disjoint pentagons on the same five sites form a \(K_5\). Five genuine links are concentrated on one equal-palette rim. This is a single, and each of the five conflicts terminates there directly. In both cases the target lies in \(\B\), and the five distinct target sites use a single direction there. For contacts this direction is the source's protected color.
+
+\begin{lemma}\label{lem:petersen}
+At most twelve full directions have a pentagonal target.
+\end{lemma}
+\begin{proof}
+Such a direction consists of five links of a common color \(h\) joining two pentagons of the same palette. Label the first cycle \(a_0,\dots,a_4\) and its matched partners \(b_0,\dots,b_4\). Consecutive \(a_i,a_{i+1}\) have nonconsecutive partners. Hence the five edges of the second rim are exactly \(b_i b_{i+2}\), with indices modulo five. The two rims and the spokes form a Petersen graph (Figure~\ref{fig:petersen}). Deleting \(a_0\) and suppressing \(a_1,a_4,b_0\) gives \(K_{3,3}\) with sides \(\{a_2,b_3,b_4\}\) and \(\{a_3,b_1,b_2\}\).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small},vertex/.style={circle,draw,fill=white,inner sep=1.4pt}]
+\foreach \i in {0,...,4} {
+  \coordinate (a\i) at ({90-72*\i}:1.70);
+  \coordinate (b\i) at ({90-72*\i}:.86);
+}
+\foreach \i in {0,...,4} {
+  \pgfmathtruncatemacro{\nexta}{mod(\i+1,5)}
+  \pgfmathtruncatemacro{\nextb}{mod(\i+2,5)}
+  \draw (a\i)--(a\nexta) (a\i)--(b\i) (b\i)--(b\nextb);
+}
+\foreach \i in {0,...,4} {
+  \node[vertex] at (a\i) {\(a_{\i}\)};
+  \node[vertex] at (b\i) {\(b_{\i}\)};
+}
+\draw[->,thick] (2.15,0)--(3.13,0);
+\foreach \i in {0,1,2}{
+ \coordinate (l\i) at (3.85,{1.05-1.05*\i});
+ \coordinate (r\i) at (5.85,{1.05-1.05*\i});}
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} \draw (l\i)--(r\j);
+\foreach \i/\name in {0/a_2,1/b_3,2/b_4} \node[vertex] at (l\i) {\(\name\)};
+\foreach \i/\name in {0/a_3,1/b_1,2/b_2} \node[vertex] at (r\i) {\(\name\)};
+\end{tikzpicture}
+\caption{Two pentagons joined in the only admissible spoke order, up to symmetry. Delete \(a_0\) and suppress \(a_1,a_4,b_0\) to obtain the displayed \(K_{3,3}\).}
+\label{fig:petersen}
+\end{figure}
+
+Fix the unprotected palette color \(t\in\{5,6\}\) and the link color \(h\in\{1,2,3\}\). Distinct \(t\)-bearing rims are vertex-disjoint. If two systems of five spokes share a rim, its unique \(h\)-edge at each of its five sites fixes the five spokes. A remote endpoint lies on a unique \(t\)-bearing rim, so both systems coincide. Two different systems for this fixed \((t,h)\) would therefore give vertex-disjoint subdivisions, which the hypothesis excludes. There are six choices of \((t,h)\) and at most two choices of the source rim in each system.
+\end{proof}
+
+\begin{lemma}\label{lem:density}
+For every nonempty \(\B\), \(3N-|E(J_{\B})|\geq 9r-6\).
+\end{lemma}
+\begin{proof}
+On a long target of length \(n\), the sets of five arrivals from full directions in one fixed target direction are disjoint. A link arriving at a site in hue \(h\) uses the unique \(h\)-edge there and fixes the equal-palette source at the far endpoint. A contact in that direction identifies the unique rim carrying \(h\) at the site and excludes a link of that hue. Thus the long part receives at most \(3\lfloor n/5\rfloor\) full directions. For \(n=7\) this is \(3=3n-18\). For odd \(n\ge9\) it is at most \(3n/5\le3n-18\). The total number with long target is at most \(3L-18\ell\).
+
+The pentagons consequently contribute at most \(12s+3L-18\ell+12\) to the degree sum by Lemma~\ref{lem:petersen}. The long parts contribute at most \(3L\) by subcubicity. Summing gives
+\[
+  2|E(J_{\B})|\le12s+6L-18\ell+12=6N-18r+12,
+\]
+as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:packing}]
+The strict transversal criterion for subcubic graphs requires
+\(3N-|E(J_\B)|>9(r-1)\) for each nonempty union of parts. To verify this criterion directly from Haxell and Wdowinski \cite[Theorems 7 and 8]{hw}, let \(\eta(H)\) denote the connectivity of the independence complex plus two. If the induced graph \(H\) is edgeless and nonempty then its independence complex is a simplex. Otherwise, writing \(d=\Delta(H)\in\{1,2,3\}\) and \(e=|E(H)|\), the assumption \(\eta(H)\le k=r-1\) implies \(dN-d^2k\le e\le dN/2\). Hence \(N\le2dk\) and
+\[
+  3N-e\le (3-d)N+d^2 k\le(6d-d^2)k\le9k.
+\]
+Lemma~\ref{lem:density} contradicts this inequality. The topological Hall theorem now gives an independent transversal. When there are no single parts use the empty transversal. In either case the Boolean extension gives compatible marks, contradicting the choice of \(\A\). The extension in Section~\ref{sec:foundation} finishes the total coloring.
+\end{proof}
+
+\section{The surface corollary and six-cliques}\label{sec:surface}
+We record the topological fact with the orientability distinction explicit. If two connected subgraphs of an embedded graph are vertex-disjoint, take disjoint compact regular neighborhoods and cap their boundary circles by disks. The sum of the Euler genera of the resulting two closed surfaces is at most the Euler genus of the ambient surface. One way to see this is to include the complementary regions as additional pieces. For \(t\) connected pieces and \(b\) boundary identifications, additivity of Euler characteristic gives
+\[
+ \gamma(\Sigma)=\sum_{i=1}^{t}\gamma(\widehat\Sigma_i)+2(b-t+1).
+\]
+Here \(\gamma=2-\chi\) for a closed connected surface. The incidence graph of the pieces is connected, so \(b\ge t-1\). A nonplanar connected graph requires positive Euler genus after capping. In an orientable surface its neighborhood is orientable and hence requires Euler genus at least two. The projective plane has Euler genus one and the torus has orientable Euler genus two. Thus neither admits disjoint nonplanar subgraphs. This is also the packing observation used by Robertson and Seymour \cite{rs}. Theorem~\ref{thm:packing} now gives the four-colorable case of Corollary~\ref{cor:surface}.
+
+A copy of \(K_6\) uses enough of either surface that its deletion leaves a planar graph. Extending a total coloring across the clique is a separate question because several boundary edges can meet the same exterior vertex. We give the extension argument and the finite certificate it uses.
+
+\begin{lemma}\label{lem:clique}
+Let \(C\) be a six-clique in a graph of maximum degree at most six. Every total eight-coloring of \(G-V(C)\) extends to \(G\).
+\end{lemma}
+\begin{proof}
+Each clique vertex \(i\) has at most one exterior edge. At an exterior vertex with \(t\) such edges to fill, the vertex and its already colored incident edges use at most \(7-t\) colors. Assign distinct available colors to the \(t\) edges. Let \(p_i\) be the color assigned at port \(i\) and \(q_i\ne p_i\) the color of the exterior neighbor. At an unused port one may choose a dummy pair of distinct colors, imposing temporary restrictions.
+
+First consider six \emph{distinct} proposed clique vertex colors \(a_i\), each different from \(p_i\). Put \(s_j=|\{i:j\in\{a_i,p_i\}\}|\) for each of the eight colors \(j\). The finite boundary fact used here is the equivalence
+\[
+ \text{the fifteen internal edges are colorable}
+ \quad\Longleftrightarrow\quad
+ \sum_{j=0}^7\left\lfloor\frac{6-s_j}{2}\right\rfloor\ge15. \tag{1}
+\]
+Necessity counts the maximum number of disjoint edges of each color. For sufficiency, name the vertices and rename their colors so that \(a_i=i\), \(0\le i<6\). The certificate accompanying the paper gives the fifteen edge colors for each of 187 boundary orbits. The checker validates each edge against both endpoint stars and expands each row by the permutations of the six vertex names and of the two spare colors. It then visits all \(7^6=117\,649\) possible port tuples individually. Exactly \(115\,817\) tuples are covered by the valid rows and the remaining \(1\,832\) fail the right side of (1). This is an exhaustive certificate for (1).
+
+We now choose the \(a_i\) to avoid both \(p_i\) and \(q_i\). Each list has six available colors, so distinct representatives can be chosen greedily. Since \(\sum_j s_j=12\), the capacity in (1) is \(18-o/2\), where \(o\) is the number of odd \(s_j\). Failure requires all eight counts to be odd. If \(O\) is the set of colors occurring an odd number of times among the ports \(p_i\), this happens precisely when \(\{a_i:0\le i<6\}\) is the complement of \(O\). In particular, \(|O|=2\). In that case, if a member of \(O\) is available at any clique vertex, assign it there first and choose the other five distinct representatives greedily. Thus the only possible obstruction has \(\{p_i,q_i\}=O\) at all six vertices.
+
+If there is a dummy pair, choose it to differ from at least one other pair. Otherwise, when the obstruction occurs, recolor any one port edge at its exterior endpoint. The color of that vertex and all its incident edges together occupy at most seven colors, so an eighth-palette color unused there is available. It differs from both entries of the old pair. The six pairs are no longer identical. We can now choose the vertex colors and apply (1). Discarding all dummy restrictions gives the claimed extension.
+\end{proof}
+
+\begin{proof}[Completion of Corollary~\ref{cor:surface}]
+If \(G\) contains \(C=K_6\), then \(G-V(C)\) is planar by the neighborhood argument above. It is four-colorable and contains no \(\TK\), so Theorem~\ref{thm:packing} applies. Lemma~\ref{lem:clique} restores the clique and all its exterior edges.
+\end{proof}
+
+\section*{Verification and source}
+The source archive contains the paper, the six-clique witnesses, the executable checks and the versioned planar proof used in Section~\ref{sec:foundation}. Lean 4 verifies the simultaneous-choice count for arbitrary finite sets, the matching bound for odd rims, the long-target and degree counts, and the strict subcubic transversal theorem by a chain-filling proof independent of \cite{hw}. The correspondence between actual rotations and these counts, the count of Petersen systems, and the surface and clique deductions are proved in the text. The verifier also checks all \(120\) labeled spoke matchings between pentagons against the explicit subdivision and replays the six-clique certificate. Reproduction instructions accompany the versioned source at \href{https://github.com/zxcipo753/surface-total-coloring-d6}{\texttt{github.com/zxcipo753/surface-total-coloring-d6}}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng authored the planar coloring construction used in this paper \cite{planar}. The research brief identified the odd-cycle square and the five-spoke obstruction as the two places to revisit on a surface, and supplied the six-clique reduction. Qian Peng handles correspondence. OpenAI Codex developed the simultaneous rotation and Petersen counting arguments, checked their interfaces with the planar proof, implemented the additional verification, and drafted and revised the manuscript.
+
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{ah} M.~O. Albertson and J.~P. Hutchinson, The three excluded cases of Dirac's map-color theorem, \emph{Ann. New York Acad. Sci.} \textbf{319} (1979), 7--17. \href{https://doi.org/10.1111/j.1749-6632.1979.tb32768.x}{doi:10.1111/j.1749-6632.1979.tb32768.x}.
+\bibitem{hw} P.~Haxell and R.~Wdowinski, Degree criteria and stability for independent transversals, \emph{J. Graph Theory} \textbf{106} (2024), 352--371. \href{https://doi.org/10.1002/jgt.23085}{doi:10.1002/jgt.23085}. Theorem numbers follow \href{https://arxiv.org/abs/2305.10595v1}{arXiv:2305.10595v1}.
+\bibitem{kostochka} A.~V. Kostochka, The total chromatic number of any multigraph with maximum degree five is at most seven, \emph{Discrete Math.} \textbf{162} (1996), 199--214.
+\bibitem{mohar} B.~Mohar, Quadrangulations and 5-critical graphs on the projective plane, in \emph{Topics in Discrete Mathematics}, Algorithms and Combinatorics \textbf{26}, Springer (2006), 565--580. \href{https://doi.org/10.1007/3-540-33700-8_27}{doi:10.1007/3-540-33700-8\_27}.
+\bibitem{rs} N.~Robertson and P.~Seymour, Excluding disjoint Kuratowski graphs, \emph{J. Combin. Theory Ser. B} \textbf{178} (2026), 294--322. \href{https://doi.org/10.1016/j.jctb.2026.01.002}{doi:10.1016/j.jctb.2026.01.002}.
+\bibitem{sanders} D.~P. Sanders and Y.~Zhao, On total 9-coloring planar graphs of maximum degree seven, \emph{J. Graph Theory} \textbf{31} (1999), 67--73.
+\bibitem{planar} P.~Wu and Q.~Peng, \emph{Total eight-coloring of planar graphs of maximum degree at most six}, version 1.0.3, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24836232}{doi:10.5281/zenodo.24836232}.
+\bibitem{zhu} E.~Zhu, Total eight-colorings of maximal planar graphs of maximum degree six (2026). \href{https://arxiv.org/abs/2610.32717}{arXiv:2610.32717}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,booktabs}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Total eight-coloring of planar graphs of maximum degree at most six},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfkeywords={total coloring conjecture, planar graphs, maximum degree six, partial edge coloring, Kempe exchange, independent transversal, subcubic graphs}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\title{\bfseries Total eight-coloring of planar graphs of\\maximum degree at most six}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}.}}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every finite simple $4$-colorable graph $G$ with maximum degree $\Delta(G) \le 6$ and no subdivision of $K_{3,3}$ admits a proper total $8$-coloring. By the Four Color Theorem and Kuratowski's theorem, every finite simple planar graph of maximum degree at most six satisfies $\chi''(G) \le 8$. Together with the previously settled cases $\Delta \le 5$ and $\Delta \ge 7$, this resolves the Total Coloring Conjecture for all finite simple planar graphs.
+
+Rather than inducting on a deleted low-degree vertex, we work globally with an extremal partial $6$-edge-coloring in which each uncolored edge closes an even two-color alternating path into a rotatable odd cycle, and reserve four colors as protected marks. After eliminating protected triangles by simultaneous Kempe preparation, we reduce the remaining cycle constraints to an independent transversal problem in a subcubic conflict graph and solve it by an $\F_2$ chain-complex filling argument.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords.}\quad Total coloring conjecture, planar graphs, maximum degree six, partial edge coloring, Kempe exchange, independent transversal, subcubic graphs.\\
+\textbf{MSC 2020.}\quad 05C15, 05C10, 05C70.
+
+\section{Introduction}
+
+A \emph{proper total $k$-coloring} of a finite simple graph $G = (V,E)$ assigns a color in $\{1,\dots,k\}$ to every vertex and every edge so that adjacent vertices, edges sharing an endpoint, and each edge together with its two endpoints receive pairwise distinct colors. The minimum such $k$ is the \emph{total chromatic number} $\chi''(G)$. If $V(G) \ne \varnothing$, a vertex of maximum degree and its incident edges mutually conflict, so $\chi''(G) \ge \Delta(G) + 1$. Independently, Behzad~\cite{Beh65} and Vizing (posed in 1964 and published in~\cite{Viz68}) formulated the Total Coloring Conjecture, asserting that $\chi''(G) \le \Delta(G) + 2$ for every finite simple graph $G$.
+
+For planar graphs, every maximum degree other than six has long been settled. For all graphs (planar or not), the bound $\chi''(G) \le \Delta(G)+2$ holds when $\Delta(G) \le 3$ (Rosenfeld~\cite{Ros71}, Vijayaditya~\cite{Vij71}) and when $\Delta(G) \le 5$ (Kostochka~\cite{Kos96}). For planar graphs of higher maximum degree, Borodin~\cite{Bor89} established the conjecture for $\Delta(G) \ge 9$, the case $\Delta(G) = 8$ was proved in~\cite{Yap96}, and Sanders and Zhao~\cite{SZ99} settled $\Delta(G) = 7$ by proving $\chi''(G) \le 9$ for every planar graph with $\Delta(G) \le 7$. Thus $\Delta(G) = 6$ has remained the single unresolved case of the conjecture for planar graphs.\footnote{An unpublished preprint of Cahit~\cite{Cah07} claimed the general planar case, though subsequent literature~\cite{SFZ25,Zhu26,ZZX26} continues to treat $\Delta(G) = 6$ as open.}
+
+Previously established total $8$-coloring results for planar graphs of maximum degree six required additional structural assumptions. Su, Fang, and Zhu~\cite{SFZ25} proved $\chi''(G) \le 8$ under the exclusion of three specific subgraphs (a mushroom, a tent, and a cone); Zhu, Zhou, and Xu~\cite{ZZX26} obtained total $7$-colorings when prescribed $4$-cycles are forbidden; and Zhu~\cite{Zhu26} proved $\chi''(G) \le 8$ for all maximal planar graphs with $\Delta(G) \le 6$. Because triangulating an arbitrary plane graph can raise its maximum degree above six, the maximal planar theorem does not imply the general planar case~\cite{Zhu26}.
+
+In this paper we avoid vertex-deletion induction altogether and treat $G$ globally. Planarity enters only through $4$-colorability and the exclusion of a $K_{3,3}$-subdivision.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite simple graph with $\Delta(G) \le 6$. If $G$ is $4$-colorable and contains no subdivision of $K_{3,3}$, then $\chi''(G) \le 8$.
+\end{theorem}
+
+Every $4$-colorable graph is $K_5$-free. Applying the Four Color Theorem~\cite{RSST97} and Kuratowski's theorem~\cite{Kur30} to Theorem~\ref{thm:main} settles the unrestricted planar case.
+
+\begin{corollary}\label{cor:planar}
+Every finite simple planar graph $G$ with $\Delta(G) \le 6$ satisfies $\chi''(G) \le 8$. Together with the known cases $\Delta \le 5$ and $\Delta \ge 7$, every finite simple planar graph satisfies the Total Coloring Conjecture.
+\end{corollary}
+
+The proof proceeds in six stages. Section~\ref{sec:marks} introduces ranked maximal partial $6$-edge-colorings and shows that compatible rotations of the associated odd alternating cycles (rims), placing at most one protected color from $S = \{1,2,3,4\}$ per vertex and keeping each protected color class independent, extend to a proper total $8$-coloring via a $4$-vertex-coloring and list edge-coloring of a subcubic residual graph (Proposition~\ref{prop:sufficiency}). Section~\ref{sec:triangles} minimizes the number of triangular rims among ranked maxima and eliminates every protected triangular rim by preparing longer rims before switching an escaping Kempe component (Theorem~\ref{thm:notri}). Section~\ref{sec:links} analyzes the geometry of genuine links between rims sharing a protected color and shows that in an inclusion-minimal unmarkable subfamily $\mathcal{A}$, double-protected rims are pairwise vertex-disjoint (Proposition~\ref{prop:disjoint-doubles}). Section~\ref{sec:doubles} reduces every double rim in $\mathcal{A}$ to local virtual constraints on free sites together with at most two forbidden pairs of single-rim options (Theorem~\ref{thm:two-exclusions}). Section~\ref{sec:network} assembles all genuine links, virtual matchings, and disjunction requests into a single four-pin matching whose traces define a conflict graph $J$ on single-rim options, showing that every independent transversal of $J$ extends to a compatible placement on $\mathcal{A}$ (Theorem~\ref{thm:solve-network}). A key invariant controls how conflicts propagate through the pin network: four protected colors admit exactly three unordered partitions into pairs, every link and internal turn at a double-rim site preserves this partition, while the three directions of a single-rim option carry all three distinct partitions (Lemma~\ref{lem:pin-invariants}), preventing any propagation trace from joining two directions of the same option. Finally, Section~\ref{sec:transversal} proves $\Delta(J) \le 3$ and the union density bound $2|E| \le 6N - 18r$, constructs an independent transversal by an $\F_2$ chain-complex filling induction (Theorem~\ref{thm:transversal}), and completes the proof of Theorem~\ref{thm:main}.
+
+\section{Extremal partial six-edge-colorings and protected marks}\label{sec:marks}
+
+Let $G = (V,E)$ be a finite simple graph with $\Delta(G) \le 6$. Adding a disjoint $6$-edge star if necessary (and restricting back to $G$ at the end), we assume $\Delta(G) = 6$. Consider proper partial edge-colorings $C$ of $G$ using the six \emph{ordinary colors} $\{1,2,3,4,5,6\}$, calling uncolored edges \emph{blanks}. Choose $C$ maximizing, lexicographically, the tuple
+\[
+  \bigl(|E(C)|,\; |E_1(C)|,\; |E_2(C)|,\; |E_3(C)|,\; |E_4(C)|,\; |E_5(C)|,\; |E_6(C)|\bigr),
+\]
+where $E(C)$ is the set of colored edges and $E_i(C)$ is the set of edges of color~$i$. Call such a coloring a \emph{ranked maximum}.
+
+At each endpoint $u$ of every blank $e = uv$, assign a missing ordinary color $\mu(e,u) \in \{1,\dots,6\}$ so that blanks sharing an endpoint $u$ receive distinct assignments there. Because a vertex incident to $b$ blanks and $d(u)-b$ colored edges misses $6 - (d(u)-b) \ge b$ ordinary colors, such an injective assignment exists at every vertex. A ranked maximum $C$ together with an injective missing-color assignment $\mu$ is called a \emph{scheme}.
+
+For a blank $e = uv$ with $a = \mu(e,u)$ and $b = \mu(e,v)$, maximality of $|E(C)|$ forces $a \ne b$ and forces $u$ and $v$ to lie in the same component of the two-colored subgraph $C[a,b]$ (otherwise switching $a,b$ on the component of $u$ leaves both ends missing~$b$, allowing $uv$ to be colored~$b$). Since $C[a,b]$ has maximum degree at most two and $u,v$ have degree at most one in $C[a,b]$, their component is a simple even alternating path $P_e$ beginning in $b$ at $u$ and ending in $a$ at $v$. Adding $uv$ gives an odd cycle $R_e = P_e + uv$, the \emph{selected cycle} (or \emph{rim}) of $e$, with \emph{palette} $P(R_e) = \{a,b\}$. No edge outside $R_e$ of color $a$ or $b$ touches any vertex (\emph{site}) of $R_e$.
+
+To \emph{rotate} a selected cycle $R_e$, uncolor its edges, pick any edge $x'y' \in E(R_e)$ as the new blank, and color the complementary even path $R_e - x'y'$ alternately in $a,b$ in either order, reserving the newly missing colors from $\{a,b\}$ at $x'$ and $y'$. Because no exterior edge of color $a$ or $b$ meets $V(R_e)$, the new coloring is proper and preserves every color-class size.
+
+\begin{lemma}[Disjointness and simultaneous rotation]\label{lem:disjoint}
+In any scheme $(C,\mu)$ built on a ranked maximum $C$:
+\begin{enumerate}
+  \item Distinct selected cycles whose palettes share a color are vertex-disjoint.
+  \item Distinct selected cycles are edge-disjoint.
+  \item Independently prescribing a new blank and orientation on every selected cycle produces a valid scheme with the same color-class sizes and with every edge outside the selected cycles retaining its original color.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This gives a direct proof of the intersection property of Mkrtchyan and Steffen~\cite[Lemma~1]{MS12} in our setting. Suppose distinct selected cycles $R_1, R_2$ have palettes $\{h,p\}$ and $\{h,q\}$ and share a vertex. If $p = q$, their alternating paths lie in the same component of $C[h,p]$, so both blanks join the two endpoints of that path and coincide by simplicity of $G$.
+
+If $p \ne q$, let $e_2 = uv$ be the blank of $R_2$ with $\mu(e_2,u) = h$ and $\mu(e_2,v) = q$. If $u \notin V(R_1)$, follow the alternating path of $R_2$ from $u$ to its first vertex $z \in V(R_1)$; every edge of this prefix $Q$ lies outside $R_1$ and uses colors $h,q$. Rotate $R_1$ to make $h$ missing at $z$. The prefix $Q$ and blank $uv$ survive, $h$ remains missing at $u$, and $q$ remains missing at $v$ (rotation of $R_1$ introduces only $h,p$). If $z = v$, coloring $uv$ with $h$ contradicts maximality. Otherwise maximality places $u$ and $v$ in one component of the new $h,q$-subgraph, which also contains $z$ via $Q$. Thus one component of maximum degree at most two contains three distinct vertices $u,v,z$ of degree at most one, impossible. Hence $u \in V(R_1)$. The unique site of $R_1$ missing $h$ is the blank end of $R_1$ assigned $h$, contradicting injectivity of $\mu$ at $u$. This proves~(1).
+
+For~(2), cycles with disjoint palettes share no colored edge, and blanks are distinct. For~(3), any vertex shared by distinct cycles belongs to cycles with pairwise disjoint palettes by~(1), so rotating all cycles simultaneously modifies disjoint color pairs at every shared vertex, preserves missing-color injectivity, and leaves every color-class size and every exterior edge unchanged.
+\end{proof}
+
+Designate $S = \{1,2,3,4\}$ as the \emph{protected colors} and $\{5,6\}$ as the \emph{unprotected colors}. A selected cycle $R$ is \emph{single} if $|P(R) \cap S| = 1$, \emph{double} if $|P(R) \cap S| = 2$, and \emph{unprotected} if $P(R) = \{5,6\}$. After simultaneous rotation, a \emph{protected mark} is a protected color $a \in S$ reserved at an endpoint of a rotated blank. A simultaneous rotation is \emph{compatible} if:
+\begin{enumerate}
+  \item[(M1)] every vertex receives at most one protected mark;
+  \item[(M2)] for each $a \in S$, the vertices receiving protected mark $a$ form an independent set in $G$.
+\end{enumerate}
+Unprotected cycles impose no constraint; a single cycle places its unique protected mark on any one of its sites; a double cycle places its two distinct protected marks on two consecutive sites, in either order.
+
+\begin{proposition}[Sufficiency of compatible marks]\label{prop:sufficiency}
+Let $G$ be a finite simple $4$-colorable graph with $\Delta(G) \le 6$. If a ranked maximum partial $6$-edge-coloring of $G$ admits a compatible simultaneous rotation satisfying~\textup{(M1)} and~\textup{(M2)}, then $\chi''(G) \le 8$.
+\end{proposition}
+
+\begin{proof}
+Apply the compatible rotations to obtain a proper partial $6$-edge-coloring $C'$ carrying the protected marks. Keep all edges colored in $S = \{1,2,3,4\}$, and let $Q$ be the spanning subgraph consisting of all blanks and all edges of colors $5$ and $6$ in $C'$.
+
+If a vertex $v$ is incident to $b$ blanks and receives $j \in \{0,1\}$ protected marks, the other $b - j$ blank ends at $v$ reserve distinct missing colors from $\{5,6\}$ by injectivity, leaving at most $2 - (b-j)$ incident edges of colors $5$ and $6$. Hence
+\[
+  d_Q(v) \le b + \bigl(2 - (b - j)\bigr) = 2 + j \le 3,
+\]
+and every vertex with $d_Q(v) = 3$ has $j = 1$, carrying a unique protected mark $m(v) \in S$.
+
+Fix a proper $4$-vertex-coloring $\phi : V(G) \to \{5,6,7,8\}$ in four \emph{inner colors}, and define $c_V : V(G) \to \{1,\dots,8\}$ by $c_V(v) = m(v)$ if $d_Q(v) = 3$ and $c_V(v) = \phi(v)$ if $d_Q(v) \le 2$. By~(M2) and disjointness of $S$ from $\{5,6,7,8\}$, $c_V$ is a proper vertex coloring of $G$. Whenever $d_Q(v) = 3$, the color $m(v) \in S$ is missing from the kept edges at $v$, so $c_V$ conflicts with no kept edge.
+
+It remains to color $E(Q)$ from $\{5,6,7,8\}$, giving each edge $e = uv \in E(Q)$ the list
+\[
+  L(e) = \{5,6,7,8\} \setminus \bigl(\{c_V(u), c_V(v)\} \cap \{5,6,7,8\}\bigr).
+\]
+In the line graph $L(Q)$, the degree of $e = uv$ is $d_Q(u) + d_Q(v) - 2$. For each $d \in \{1,2,3\}$, $2 - \mathbf{1}_{d \le 2} \ge d - 1$ with strict inequality at $d = 1$. Summing over $u$ and $v$ gives $|L(e)| \ge d_{L(Q)}(e)$ for every $e \in E(Q)$, with strict inequality whenever an endpoint of $e$ is a leaf of $Q$.
+
+We list-color each connected component $K$ of $Q$ separately (an isolated vertex has no edges to color):
+\begin{itemize}
+  \item \emph{$K$ has a leaf.} Ordering $V(L(K))$ by nonincreasing distance from a leaf-incident edge $e_0$ and coloring greedily succeeds, since every vertex before $e_0$ has an uncolored neighbor closer to $e_0$, and $|L(e_0)| > d_{L(K)}(e_0)$.
+  \item \emph{$K$ is a cycle.} Then $L(K)$ is a cycle and every list has size at least $2$. If adjacent edges $e_1, e_2$ satisfy $L(e_1) \ne L(e_2)$, color $e_1$ with a color in $L(e_1) \setminus L(e_2)$ and color greedily around the cycle finishing at $e_2$. If all lists coincide of size at least $3$, the cycle is $3$-colorable. If all lists coincide of size $2$, say $\{5,6,7,8\} \setminus \{c_1,c_2\}$, then every vertex of $K$ carries $c_1$ or $c_2$ under $c_V$; properness of $c_V$ forces $K$ to be an even cycle, which is $2$-edge-colorable from the common list.
+  \item \emph{$K$ has minimum degree at least $2$ and is not a cycle.} Take a shortest cycle $Z$ of $K$. By connectedness and chordlessness, some edge $e^* \in E(K) \setminus E(Z)$ has exactly one endpoint on $Z$, meeting two consecutive edges of $Z$. Let $H$ be the subgraph of $L(K)$ induced by $E(Z) \cup \{e^*\}$. Color $V(L(K)) \setminus V(H)$ greedily in nonincreasing distance from $H$; the residual lists $L'$ on $H$ still satisfy $|L'(v)| \ge d_H(v)$ for all $v \in V(H)$. The graph $H$ is a cycle with an ear of length $2$ attached to adjacent vertices, so $H$ is $2$-connected, $3$-colorable, and has $\Delta(H) = 3$. If all lists $L'$ on $H$ coincide, their common size is at least $3$, so $H$ is colorable from that list. Otherwise choose adjacent $x, y \in V(H)$ with $c \in L'(x) \setminus L'(y)$ (relabeling $x,y$ if needed), color $x$ with $c$, and delete $x$. Because $H$ is $2$-connected, $H-x$ is connected with a strict surplus at $y$, and greedy coloring towards $y$ finishes $H$.
+\end{itemize}
+Combining the kept edges in $S$, the vertex coloring $c_V$, and the colored edges of $Q$ gives a proper total $8$-coloring of $G$.
+\end{proof}
+
+\section{Elimination of protected triangular defects}\label{sec:triangles}
+
+Among all schemes $(C,\mu)$ built on ranked maxima of $G$, choose one minimizing the number $\tau(C,\mu)$ of \emph{triangular} selected cycles (length $3$, counting each unoriented blank once); call this a \emph{triangle-minimal ranked scheme}. For a blank $e = xy$ with $\mu(e,x) = p$ and $\mu(e,y) = q$, both opposite-color exit edges (the $q$-edge at $x$ and the $p$-edge at $y$) exist by maximality, and $R_e$ is a triangle if and only if those two exit edges meet at a common third vertex~$z$.
+
+\begin{lemma}[Simultaneous retagged rotation]\label{lem:retag}
+Rotating all selected cycles of a scheme $(C,\mu)$ simultaneously and reserving the newly missing colors on the new blank ends yields a valid scheme $(C',\mu')$ with identical color-class sizes and identical triangle count $\tau(C',\mu') = \tau(C,\mu)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:disjoint}(3), $C'$ preserves all color-class sizes, $\mu'$ remains injective, and the new blanks correspond bijectively to the old selected cycles. Each cycle minus its new blank is the exact alternating path joining its new blank ends, so every cycle retains its length and hence its triangle indicator.
+\end{proof}
+
+\begin{lemma}[Isolation and exterior degree of selected triangles]\label{lem:isolation}
+In a triangle-minimal ranked scheme $(C,\mu)$, every selected triangle $T$ is vertex-disjoint from every other selected cycle. Moreover, each vertex of $T$ has degree~$6$ in $G$ and sees all four colors outside $P(T)$ on edges lying off all selected cycles.
+\end{lemma}
+
+\begin{proof}
+Suppose another selected cycle $U$ meets a selected triangle $T$ at a vertex $x$, and let $u, v$ be the two neighbors of $x$ on $U$. Since selected cycles are edge-disjoint (Lemma~\ref{lem:disjoint}(2)), $u, v \notin V(T)$. At most one color of $P(T)$ can appear on $uv$; choose $p \in P(T)$ absent from $uv$, and let $q$ be the other color of $P(T)$.
+
+By Lemma~\ref{lem:retag}, rotate $T$ so its blank is $xy$ with $p$ reserved at $x$, $q$ at $y$, $xz$ colored $q$, and $yz$ colored $p$; simultaneously rotate $U$ so its blank is $xu$ with $h$ reserved at $x$, $c$ at $u$, and $xv$ colored $c$. By Lemma~\ref{lem:disjoint}(1), $\{h,c\} \cap \{p,q\} = \varnothing$. Neither rotation can place $p$ on $uv$ (if $uv \in E(U)$, rotation places only $h,c$ on $uv$; otherwise $uv$ is unchanged).
+
+Swap the reservations $p$ and $h$ on $xy$ and $xu$ at $x$ without changing any edge color. The assignment stays valid and injective, and color-class sizes are unchanged. On $xy$ (now reserved $h$ at $x$ and $q$ at $y$), the $q$-exit at $x$ goes to $z$ where $yz$ has color $p \ne h$, destroying the triangle. On $xu$ (now reserved $p$ at $x$ and $c$ at $u$), the $c$-exit at $x$ goes to $v$ where $uv$ lacks $p$, creating no triangle. Every other blank keeps both reservations and both exits. Thus $\tau$ strictly drops, contradicting minimality and proving isolation.
+
+If a site $x \in V(T)$ lacked an exterior color $h \notin P(T)$, first rotate $T$ so that its blank is incident with $x$; by Lemma~\ref{lem:retag}, this preserves all color-class sizes and the triangle count. Now keep the edge coloring fixed and change the reservation at $x$ on that blank to $h$. By isolation, the blank of $T$ is the only blank incident with $x$, so the reservation stays injective; this changes no edge colors and destroys the triangle at $T$ without altering any other blank, contradicting minimality. Thus every site of $T$ sees all four exterior colors on edges off all rims; with its two rim edges, its degree is~$6$.
+\end{proof}
+
+\begin{lemma}[Nonadjacent cyclic neighbors on long odd rims]\label{lem:longgap}
+Let $G$ be a finite simple graph containing neither $K_5$ nor a subdivision of $K_{3,3}$. Every odd cycle $D = (v_0, v_1, \dots, v_{2k})$ of length $2k+1 \ge 5$ in $G$ contains a site $v_i$ whose two cyclic neighbors $v_{i-1}$ and $v_{i+1}$ are nonadjacent in $G$.
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that $v_{i-1}v_{i+1} \in E(G)$ for every $i \in \Z_{2k+1}$, so $G$ contains the square $D^2$. If $k = 2$, then $D^2 = K_5$, impossible. If $k \ge 3$, set $w_j = v_{2j \bmod (2k+1)}$ for $j \in \Z_{2k+1}$. Since $\gcd(2,2k+1) = 1$, $(w_0,\dots,w_{2k})$ is a Hamilton cycle of $D^2$ formed by the distance-$2$ chords of $D$. For $j \in \{0,1,2\}$, the indices $2j$ and $2(k+j)$ differ by $2k \equiv -1 \pmod{2k+1}$, so $w_j w_{k+j}$ is an edge of $D$ distinct from the $w$-cycle edges. Because $k \ge 3$, the six vertices $w_0, w_1, w_2, w_k, w_{k+1}, w_{k+2}$ appear in that cyclic order around the $w$-cycle. Taking the six arcs of the $w$-cycle between consecutive branch vertices together with the three opposite chords $w_0w_k$, $w_1w_{k+1}$, $w_2w_{k+2}$ yields a subdivision of $K_{3,3}$ with sides $\{w_0,w_2,w_{k+1}\}$ and $\{w_1,w_k,w_{k+2}\}$, a contradiction.
+\end{proof}
+
+We also use a basic parity observation for graphs of maximum degree two.
+
+\begin{lemma}[Odd-parity escape]\label{lem:oddescape}
+Let $H$ be a finite graph with $\Delta(H) \le 2$, and let $X \subseteq V(H)$ be a set of odd size whose members all have degree at most~$1$ in $H$. Then some connected component of $H$ meets $X$ in a single vertex.
+\end{lemma}
+
+\begin{proof}
+Every component of $H$ is a path or cycle and therefore has at most two vertices of degree at most~$1$. If every component met $X$ in $0$ or $2$ vertices, $|X|$ would be even.
+\end{proof}
+
+\begin{theorem}[Elimination of protected triangular defects]\label{thm:notri}
+Let $G$ be a finite simple graph with $\Delta(G) \le 6$ containing neither $K_5$ nor a subdivision of $K_{3,3}$. In any triangle-minimal ranked scheme $(C,\mu)$ on $G$, every triangular selected cycle has palette $\{5,6\}$. Consequently, every protected selected cycle has odd length at least~$5$.
+\end{theorem}
+
+\begin{proof}
+Suppose a selected triangle $T$ has palette $P(T) \ne \{5,6\}$. Then we can choose $p \in P(T)$ and $h \notin P(T)$ with $p < h$; let $q$ be the other color of $P(T)$.
+
+First prepare all long rims sharing one active color: for every selected cycle $D$ of length at least~$5$ with $|P(D) \cap \{p,h\}| = 1$, write $P(D) = \{r,c\}$ where $r \in \{p,h\}$ and $c \notin \{p,h\}$. By Lemma~\ref{lem:longgap}, pick a site $u \in V(D)$ with cyclic neighbors $v,w$ satisfying $vw \notin E(G)$, and rotate $D$ so that $uv$ is blank with $r$ reserved at $u$, $c$ at $v$, and $uw$ colored $c$. Leave all other cycles unchanged. By Lemma~\ref{lem:retag}, this gives a triangle-minimal ranked scheme $(C_1,\mu_1)$.
+
+Let $H$ be the subgraph obtained from $C_1[h,p]$ by deleting the three edges of $T$. By Lemma~\ref{lem:isolation}, all three sites of $T$ have degree~$1$ in $H$, while $\Delta(H) \le 2$. Lemma~\ref{lem:oddescape} gives a site $x \in V(T)$ whose component $K$ in $H$ contains neither of the other two sites $y,z$ of $T$.
+
+Rotate only $T$ inside $(C_1,\mu_1)$ so that $xy$ is blank, with $p$ reserved at $x$, $q$ at $y$, $xz$ colored $q$, and $yz$ colored $p$; call this triangle-minimal ranked scheme $(C_2,\mu_2)$. By Lemma~\ref{lem:isolation}, rotating $T$ leaves every prepared long rim and $H$ unchanged. Moreover, in $C_2[h,p]$ the vertex $x$ misses $p$, sees no $h$-edge on $T$, and is the sole site of $T$ in $K$; hence $K$ is an entire connected component of $C_2[h,p]$.
+
+Obtain $(C_3,\mu_3)$ from $(C_2,\mu_2)$ by swapping $h$ and $p$ on every edge of $K$ and swapping $h \leftrightarrow p$ on every reservation at every vertex of $K$. Because $K$ is a full component of $C_2[h,p]$, $C_3$ is a proper partial $6$-edge-coloring with the same blanks, and $\mu_3$ remains valid and injective. Since $K$ is an alternating path beginning at $x$ with an $h$-edge (Lemma~\ref{lem:isolation}), an odd-length path would increase $|E_p|$ by $1$ and decrease $|E_h|$ by $1$ at fixed $|E(C)|$, contradicting ranked maximality because $p < h$. Thus $K$ has even length, and $C_3$ preserves all color-class sizes.
+
+Compare triangle counts across all blanks:
+\begin{itemize}
+  \item Every nontriangular blank of $(C_2,\mu_2)$ stays nontriangular in $(C_3,\mu_3)$. Let $D$ be its selected cycle (length $\ge 5$):
+  \begin{itemize}
+    \item If $P(D) \cap \{h,p\} = \varnothing$, neither its reservations nor its exit edges change.
+    \item If $P(D) = \{h,p\}$, its two blank ends lie in one component of $C_2[h,p]$ by maximality, so both or neither lie in $K$ and the exit-coincidence test is invariant.
+    \item If $|P(D) \cap \{h,p\}| = 1$, then $D$ was prepared with blank $uv$, $c \notin \{h,p\}$ reserved at $v$, and $uw$ colored $c$. Both survive the $h,p$-switch, so $uv$ could become triangular only if $v$ were adjacent to $w$, ruled out by $vw \notin E(G)$.
+  \end{itemize}
+  \item On $T$, the reservation at $x$ becomes $h$, while $y, z \notin V(K)$ keep $xz$ colored $q$, $yz$ colored $p \ne h$, and $q$ reserved at $y$. Thus the $q$-exit at $x$ ends at $z$ where $yz$ lacks $h$, so $xy$ is no longer triangular.
+  \item Every other originally triangular blank already contributed $1$ to $\tau(C_2,\mu_2)$ and contributes at most $1$ to $\tau(C_3,\mu_3)$.
+\end{itemize}
+Hence $\tau(C_3,\mu_3) \le \tau(C_2,\mu_2) - 1$, contradicting minimality. Therefore $P(T) = \{5,6\}$.
+\end{proof}
+
+\section{Genuine links, contact geometry, and disjointness of doubles}\label{sec:links}
+
+Fix a triangle-minimal ranked scheme $(C,\mu)$ on $G$ and its complete family $\mathcal{F}$ of selected cycles. Below we work with subfamilies $\mathcal{A} \subseteq \mathcal{F}$ of protected cycles (each of odd length $\ge 5$ by Theorem~\ref{thm:notri}), keeping $G$, $C$, and all cycles of $\mathcal{F}$ available for extremal comparisons.
+
+A \emph{contact} between distinct cycles $R_1, R_2 \in \mathcal{F}$ is a common vertex $x \in V(R_1) \cap V(R_2)$. For distinct cycles $R_1, R_2 \in \mathcal{F}$ sharing a protected color $a \in P(R_1) \cap P(R_2) \cap S$, an edge $e = xy \in E(G)$ with $x \in V(R_1)$ and $y \in V(R_2)$ is a \emph{genuine link} (for $a$ between $R_1$ and $R_2$).
+
+\begin{lemma}[Genuine link priority]\label{lem:link-priority}
+Every genuine link $e = xy$ between distinct cycles $R_1, R_2 \in \mathcal{F}$ sharing $a \in S$ lies off every cycle in $\mathcal{F}$, carries some ordinary color $h < a$ in $C$ (hence $h \in S$), and satisfies $h \notin P(R)$ for every cycle $R \in \mathcal{F}$ passing through $x$ or $y$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:disjoint}(1), $R_1$ and $R_2$ are vertex-disjoint. If $e$ belonged to a third cycle $R_3 \in \mathcal{F}$, then $a \notin P(R_3)$; rotating $R_3$ to make $e$ blank and $R_1, R_2$ to expose $a$ at $x,y$ allows coloring $e$ with $a$, contradicting maximality. Thus $e$ lies off all cycles in $\mathcal{F}$ and has some color $h$ in $C$, which cannot appear in the palette of any cycle through $x$ or $y$. Rotating $R_1, R_2$ to expose $a$ at $x,y$ and recoloring $e$ from $h$ to $a$ preserves $|E(C)|$, so ranked maximality forces $h < a$, hence $h \in \{1,2,3\} \subseteq S$.
+\end{proof}
+
+\begin{lemma}[Contact neighborhoods and distance-three spacing]\label{lem:contact-spacing}
+Let $R \in \mathcal{F}$ be a selected cycle and $h \notin P(R)$ an ordinary color.
+\begin{enumerate}
+  \item If a cycle $D \in \mathcal{F}$ with $h \in P(D)$ meets $R$ at $x$, then no genuine $h$-link leaves $R$ from $x$ or from either cyclic neighbor of $x$ on $R$.
+  \item If two distinct cycles $D_1, D_2 \in \mathcal{F}$ both contain $h$ and both meet $R$, then any contact of $D_1$ on $R$ and any contact of $D_2$ on $R$ lie at cyclic distance at least~$3$ along $R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), no $h$-link leaves $x$ by Lemma~\ref{lem:link-priority}. Suppose a cyclic neighbor $y$ of $x$ on $R$ has a genuine $h$-link $yz$ to $z \in V(E)$ with $a \in P(R) \cap P(E)$. Then $D \ne E$ (as $h \in P(D)$ while $h \notin P(E)$ by Lemma~\ref{lem:link-priority}), and $R, D, E$ are pairwise distinct. Simultaneously rotate $D$ to expose $h$ at $x$, rotate $E$ to expose $a$ at $z$, and rotate $R$ to make $xy$ blank with $a$ missing at $y$. Uncoloring $yz$, placing $h$ on $xy$, and coloring $yz$ with $a$ increases $|E(C)|$ by~$1$, a contradiction.
+
+For~(2), suppose $D_1$ meets $R$ at $x$ and $D_2$ meets $R$ at $z$; then $x \ne z$ by Lemma~\ref{lem:disjoint}(1). Rotate $D_1$ and $D_2$ simultaneously to expose $h$ at $x$ and $z$, keeping $R$ fixed. If $xz \in E(R)$, rotating $R$ to make $xz$ blank and coloring $xz$ with $h$ increases $|E(C)|$. If $x$ and $z$ are at cyclic distance~$2$ along $R$ with common rim neighbor $y$, fix $p \in P(R)$ and consider the two rotations of $R$ leaving $p$ missing at $y$, with blank $xy$ or $yz$. Both rotations place $p$ on the exact same perfect matching of $R - y$ and place no $h$-edge on $R$, so they induce the exact same two-colored subgraph $H = C'[h,p]$. Maximality requires $y$ to share a component of $H$ with $x$ (from the first rotation) and with $z$ (from the second). Thus one component of $H$ has three distinct vertices $x,y,z$ of degree at most~$1$, contradicting $\Delta(H) \le 2$.
+\end{proof}
+
+\begin{lemma}[Concentration of one link hue]\label{lem:concentration}
+Let $R \in \mathcal{F}$ be an odd selected cycle (of any length $\ge 3$) and $h \notin P(R)$ an ordinary color. If every site of $R$, with at most one exception $g \in V(R)$, sends a genuine $h$-link to some cycle in $\mathcal{F}$, then all genuine $h$-links from $R$ (including any from $g$) end on a single cycle $E \in \mathcal{F}$ with $P(E) = P(R)$.
+\end{lemma}
+
+\begin{proof}
+Write $P(R) = \{a,p\}$. First note that if adjacent sites $x, y$ on $R$ send $h$-links $xz_1, yz_2$ to distinct cycles $E_1, E_2 \in \mathcal{F}$, then $E_1$ and $E_2$ cannot supply distinct colors $p \in P(E_1)$ and $a \in P(E_2)$: otherwise rotating $E_1$ to expose $p$ at $z_1$, $E_2$ to expose $a$ at $z_2$, and $R$ to make $xy$ blank with $p$ at $x$ and $a$ at $y$, then recoloring $xz_1$ to $p$, $xy$ to $h$, and $yz_2$ to $a$, increases $|E(C)|$.
+
+Along the connected path $R - g$, this adjacent-site rule gives a dichotomy:
+\begin{enumerate}
+  \item If any site of $R - g$ links to a cycle $E$ with $P(E) = \{a,p\}$, every neighbor on $R - g$ must link to the same cycle $E$ (any other target meets $\{a,p\}$, and $E$ supplies the remaining color); propagation forces all links from $R - g$ onto $E$.
+  \item Otherwise, every link from $R - g$ reaches a cycle meeting $P(R)$ in the same singleton, say $\{a\}$ (so $p \notin P(E)$ for every chosen target $E$).
+\end{enumerate}
+
+To rule out~(2), let $H$ be obtained from $C[h,p]$ by deleting the rim edges of $R$. Every site of $R$ has degree at most~$1$ in $H$ (no exterior $p$-edge meets $R$, and at most one $h$-edge touches each site, even if it is a chord of $R$). Since $|V(R)|$ is odd and $\Delta(H) \le 2$, Lemma~\ref{lem:oddescape} gives a site $x \in V(R)$ whose component $K$ in $H$ contains no other site of $R$. Choose a cyclic neighbor $y$ of $x$ lying in $R - g$, with $h$-link $yz$ to $E$ ($a \in P(E)$ and $p,h \notin P(E)$). Rotate $E$ to expose $a$ at $z$ and $R$ to make $xy$ blank with $p$ missing at $x$ and $a$ at $y$. Because $p,h \notin P(E)$, $H$ is unchanged, and $K$ is a full component of the new $h,p$-subgraph. Switch $h,p$ on $K$. Now $x$ misses $h$, $yz$ still has color $h$ (as $y \notin V(K)$), and $a$ remains missing at $y,z$. Moving $h$ from $yz$ to $xy$ and coloring $yz$ with $a$ contradicts maximality.
+
+Hence~(1) holds on $R - g$. If $g$ also sends an $h$-link to some $E' \in \mathcal{F}$, applying the adjacent-site rule to $g$ and a neighbor in $R - g$ forces $E' = E$.
+\end{proof}
+
+\begin{lemma}[Aligned spokes and five-link annulus bound]\label{lem:annulus}
+Let $R_1, R_2 \in \mathcal{F}$ be distinct selected cycles with $P(R_1) = P(R_2) = \{a,p\}$, of lengths $m, n \ge 3$, joined by $t$ genuine links of a single hue $h$.
+\begin{enumerate}
+  \item No two of these $h$-links join pairs of sites consecutive on both $R_1$ and $R_2$.
+  \item If $G$ contains no subdivision of $K_{3,3}$ and $t = 5$, then $m + n \ge 15$; in particular, $m = 5$ forces $n \ge 11$ (as $n$ is odd).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), if $x_1y_1, x_2y_2$ are $h$-links with $x_1x_2 \in E(R_1)$ and $y_1y_2 \in E(R_2)$, rotate $R_1$ to make $x_1x_2$ blank ($a$ missing at $x_1$, $p$ at $x_2$) and $R_2$ to make $y_1y_2$ blank ($a$ missing at $y_1$, $p$ at $y_2$). Moving $h$ from $x_1y_1, x_2y_2$ onto $x_1x_2, y_1y_2$ and coloring $x_1y_1$ with $a$ (and $x_2y_2$ with $p$) increases $|E(C)|$.
+
+For~(2), $R_1$ and $R_2$ are vertex-disjoint (Lemma~\ref{lem:disjoint}(1)) and the $5$ links of hue $h$ form a matching. If the cyclic orders induced on $R_1$ and $R_2$ are not equivalent up to reversal, some pair consecutive among the five attachment sites on $R_1$ is separated on $R_2$; taking one link from each of the two open arcs on $R_2$ between that pair gives $4$ links appearing in cyclic order $(a_0,a_1,a_2,a_3)$ on $R_1$ and $(b_0,b_2,b_1,b_3)$ on $R_2$ up to relabeling and reversal. Retaining the four links $a_ib_i$, all four rim arcs of $R_2$, and the three rim arcs $a_0a_1, a_1a_2, a_2a_3$ of $R_1$ (suppressing $a_0$ and $a_3$) produces a $K_{3,3}$-subdivision with sides $\{a_1,b_2,b_3\}$ and $\{a_2,b_0,b_1\}$, a contradiction. Thus the $5$ links preserve cyclic order up to reversal. By~(1), each of the $5$ successive gaps contributes at least $3$ to $m + n$, giving $m + n \ge 15$. For $m = 5$, oddness gives $n \ge 11$.
+\end{proof}
+
+Suppose now that $\mathcal{F}$ admits no compatible placement satisfying~(M1) and~(M2). Choose an inclusion-minimal subfamily $\mathcal{A} \subseteq \mathcal{F}$ admitting no compatible placement (testing~(M1) and~(M2) only within $\mathcal{A}$). Every cycle in $\mathcal{A}$ carries a protected color (otherwise removing it preserves incompatibility), so every cycle in $\mathcal{A}$ has odd length at least~$5$ by Theorem~\ref{thm:notri}.
+
+\begin{proposition}[Pairwise disjointness of doubles in $\mathcal{A}$]\label{prop:disjoint-doubles}
+No two distinct double cycles in $\mathcal{A}$ share a vertex.
+\end{proposition}
+
+\begin{proof}
+Suppose distinct doubles $D, E \in \mathcal{A}$ meet, and let $X = V(D) \cap V(E) \ne \varnothing$. By Lemma~\ref{lem:disjoint}(1), their protected palettes are complementary in $S = \{1,2,3,4\}$; without loss of generality $1 \in P(D)$ and $P(E) = S \setminus P(D)$. Fix a compatible placement on $\mathcal{A} \setminus \{D\}$ by minimality.
+
+Every genuine link from $D$ has color in $P(E)$ (Lemma~\ref{lem:link-priority}), so by Lemma~\ref{lem:contact-spacing}(1) no genuine link leaves any site of $X$ or any cyclic neighbor of $X$ on $D$. Any other protected cycle $R \in \mathcal{A} \setminus \{D,E\}$ meeting $D$ must share a color with $E$, so by Lemma~\ref{lem:contact-spacing}(2) its contacts on $D$ lie at cyclic distance at least~$3$ from $X$.
+
+If two consecutive sites of $D$ lie outside $X$, stepping from a site of $X$ into a maximal run outside $X$ gives consecutive sites $u, v \notin X$ with $u$ adjacent to $X$ and $v$ at distance at most~$2$ from $X$. Neither $u$ nor $v$ lies on any cycle of $\mathcal{A} \setminus \{D\}$, and no genuine link leaves $u$. Placing the non-$1$ mark of $D$ at $u$ and color~$1$ at $v$ extends the compatible marks to $\mathcal{A}$ (color~$1$ admits no genuine link since Lemma~\ref{lem:link-priority} requires $h < 1$), contradicting minimality.
+
+Otherwise every site of $D$ belongs to $X$ or neighbors $X$. Then no genuine link leaves $D$, and $E$ is the sole cycle of $\mathcal{A} \setminus \{D\}$ meeting $D$. The two fixed marks on $E$ hit at most $4$ edges of $D$. Since $|E(D)| \ge 5$, some edge of $D$ has both ends unmarked, and putting the marks of $D$ on it in either order contradicts minimality.
+\end{proof}
+
+\section{Concentrated doubles and two-exclusion reductions}\label{sec:doubles}
+
+In the minimal unmarkable subfamily $\mathcal{A}$, a site $x$ of a double $D \in \mathcal{A}$ is \emph{genuinely free in hue $h$} if $x$ sends no genuine $h$-link to any cycle in $\mathcal{A}$.
+
+\begin{lemma}[Cycle list reinsertion]\label{lem:saturated-ring}
+Let $Z$ be a cycle of length $m \ge 5$ with initial nonempty lists $L_0(x) \subseteq \{p,q\}$, at least two of them full ($L_0(x) = \{p,q\}$). Delete $p$ from at most one list and $q$ from at most one list, deleting at most one color per vertex, to obtain lists $L(x)$. Then some edge $xy \in E(Z)$ admits opposite colors $c_x \in L(x)$, $c_y \in L(y)$.
+\end{lemma}
+
+\begin{proof}
+Suppose no edge admits opposite colors from $L$. If some vertex $u$ keeps $L(u) = \{p,q\}$, both neighbors of $u$ on $Z$ must have empty lists, each consuming one deletion on an initial singleton list. That exhausts both deletions, so both initially full vertices remain full and must share the same two neighbors on $Z$, impossible for $m \ge 5$.
+
+If instead no vertex remains full, the two deletions must occur on two initially full vertices $u_1, u_2$, leaving opposite singletons $\{q\}$ and $\{p\}$ while every other vertex keeps a nonempty list. Picking one color from each $L(x)$ yields opposite colors at $u_1, u_2$, forcing an opposite-colored edge along $Z$.
+\end{proof}
+
+\begin{proposition}[Two free sites per complementary hue]\label{prop:two-free}
+Let $D \in \mathcal{A}$ be a double cycle vertex-disjoint from every other cycle in $\mathcal{A}$, with $P(D) = \{p,q\}$ and complementary hues $\{h,k\} = S \setminus P(D)$. Then $D$ has at least two sites genuinely free in $h$, and at least two sites genuinely free in $k$.
+\end{proposition}
+
+\begin{proof}
+Suppose $D$ has at most one site genuinely free in $h$. By Lemma~\ref{lem:concentration}, every genuine $h$-link from $D$ to $\mathcal{A}$ ends on one equal-palette target $E \in \mathcal{A}$. Fix a compatible placement on $\mathcal{A} \setminus \{D\}$ by minimality.
+
+For each channel $c \in \{h,k\}$, the $c$-edge at a site $x \in V(D)$ (if any) reaches a vertex carrying at most one mark by~(M1), deleting at most one label from $\{p,q\}$. Let $L_0(x) \subseteq \{p,q\}$ be the nonempty list left at $x$ after applying only the $k$-channel bans. If $D$ has two sites genuinely free in $k$, those two sites have $L_0 = \{p,q\}$; otherwise Lemma~\ref{lem:concentration} concentrates all $k$-links onto a single equal-palette target $E'$, whose two marks ban at most two sites in all, leaving at least $|V(D)| - 2 \ge 3$ full sites.
+
+Now apply the $h$-channel bans from $E$. Because $E$ marks $p$ once and $q$ once and the $h$-edges form a matching, $p$ and $q$ are each deleted at most once (and at most once per site). Lemma~\ref{lem:saturated-ring} gives an edge $xy \in E(D)$ admitting opposite colors from the final lists. Since $D$ meets no cycle of $\mathcal{A} \setminus \{D\}$, rotating $D$ onto $xy$ yields a compatible placement on $\mathcal{A}$, contradicting minimality.
+\end{proof}
+
+For each double $D \in \mathcal{A}$ with palette $\{p,q\}$ and complementary hues $\{h,k\}$, introduce a binary variable at each site $x \in V(D)$ taking values in $\{p,q\}$. We allow two kinds of auxiliary logical constraints on $D$:
+\begin{itemize}
+  \item A \emph{virtual edge} of hue $c \in \{h,k\}$ joining two distinct sites $x,y \in V(D)$ both genuinely free in $c$, requiring distinct labels at $x$ and $y$; for each hue $c$, the virtual edges of hue $c$ on $D$ must form a matching.
+  \item A \emph{two-site disjunction request} of hue $c \in \{h,k\}$ for label $a \in \{p,q\}$ on two distinct sites $x,y \in V(D)$ both genuinely free in $c$, requiring at least one of $x,y$ to take label~$a$.
+\end{itemize}
+For a double $D$ meeting singles in $\mathcal{A}$, each single has a unique protected color $c \in \{h,k\}$, and by Lemma~\ref{lem:contact-spacing}(1) every site contacted in hue $c$ and both of its cyclic neighbors on $D$ are genuinely free in $c$. Call a site $x \in V(D)$ \emph{occupied} if a meeting single selects $x$ for its mark; each real single occupies at most one site, and no two singles may occupy the same vertex.
+
+\begin{theorem}[Two-exclusion reduction on double rims]\label{thm:two-exclusions}
+For every double $D \in \mathcal{A}$, one can fix in advance---before selecting single marks---valid auxiliary constraints on free positions of $D$ (in each complementary hue, either a virtual matching or one two-site disjunction request) together with at most two forbidden pairs of distinct single-rim options incident to $D$, so that for every single selection satisfying~\textup{(M1)} and avoiding these forbidden pairs and every binary labeling of $V(D)$ obeying the auxiliary constraints, some rim edge $xy \in E(D)$ has opposite labels and both endpoints unoccupied.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:disjoint-doubles}, $D$ meets no other double in $\mathcal{A}$. Four cases exhaust the possible single-cycle contacts on $D$.
+
+\smallskip\noindent\emph{Case 1: $D$ meets no single in $\mathcal{A}$.}
+Proposition~\ref{prop:two-free} supplies two distinct sites genuinely free in $h$ and two genuinely free in $k$ (the pairs may overlap). Place a disjunction request for $p$ in hue $h$ on the first pair and for $q$ in hue $k$ on the second pair, with zero exclusions. Any satisfying labeling uses both $p$ and $q$, forcing an opposite-labeled edge on $D$, and all sites are unoccupied.
+
+\smallskip\noindent\emph{Case 2: $|V(D)| = 5$ and $D$ meets at least one single.}
+By Lemma~\ref{lem:contact-spacing}(2), two distinct singles of the same hue cannot meet a $5$-cycle (distance $\ge 3$ is impossible), so all $h$-contacts lie on at most one single (site set $X \subseteq V(D)$) and all $k$-contacts lie on at most one single (site set $Y \subseteq V(D)$), with $X \cup Y \ne \varnothing$. Every site of $N[X]$ is free in $h$ and every site of $N[Y]$ is free in $k$. Exhaustive verification across all $2^{10}-1 = 1{,}023$ nonempty masks $(X,Y)$ (Table~\ref{tab:finite}) produces a matching $M_h$ on $N[X]$, a matching $M_k$ on $N[Y]$, and at most two forbidden pairs $(x,y) \in X \times Y$ ($892$ masks need $0$ exclusions, $130$ need $1$, and $1$ needs $2$) guaranteeing an unoccupied opposite-labeled rim edge for every labeling respecting $M_h$ and $M_k$ and every occupancy that satisfies~\textup{(M1)}, uses at most one site from $X$ and at most one from $Y$, and avoids the specified forbidden pairs.
+
+\smallskip\noindent\emph{Case 3: $|V(D)| \ge 7$, $D$ meets at least one single, and $D$ has two consecutive uncontacted sites.}
+If $D$ has a single contacted site $x$ (say in hue $c$), its cyclic neighbors $x^-, x^+$ are distinct and free in $c$; a single virtual edge $x^-x^+$ of hue $c$ (zero exclusions) forces an opposite-labeled edge along the unoccupied path avoiding $x$. Otherwise take a maximal uncontacted run of length $\ge 2$ bounded by distinct contacted sites $x, y$, with distinct interior ends $x'$ (adjacent to $x$) and $y'$ (adjacent to $y$). If $x$ and $y$ share a contact hue $c$, a virtual edge $x'y'$ of hue $c$ (zero exclusions) forces an opposite-labeled edge inside the unoccupied run. If $x$ and $y$ share no contact hue, say $x$ is contacted only in $h$ and $y$ only in $k$, put virtual edges $xx'$ (hue $h$) and $yy'$ (hue $k$) and forbid the single pair consisting of the $h$-option at $x$ and the $k$-option at $y$; at least one of $xx', yy'$ is unoccupied and opposite-labeled.
+
+\smallskip\noindent\emph{Case 4: $|V(D)| \ge 7$ and no two consecutive sites of $D$ are uncontacted.}
+Encode each site's contact hues in $\{h,k\}$ by $0,1,2,3$ (neither, $h$ only, $k$ only, both). Inside any contiguous $6$-site window $(w_0,\dots,w_5)$ on $D$, occurrences of the same hue at distance $1$ or $2$ belong to the same real single by Lemma~\ref{lem:contact-spacing}(2); generating an equivalence relation inside the window defines \emph{local groups}, and every real occupancy occupies at most one site per local group. Because no two consecutive entries are $0$, every rim edge of the window has a contacted end and can take a virtual inequality in a contact hue of that end; any matching $M$ of the five window rim edges yields valid vertex-disjoint virtual constraints on free sites.
+
+A \emph{window certificate} pairs such a matching $M$ with at most two forbidden pairs of local options so that every valid local-group occupancy avoiding those pairs leaves a matching edge unoccupied. Exhaustive verification over all $3{,}105$ length-$6$ words over $\{0,1,2,3\}$ without adjacent zeros (Table~\ref{tab:finite}) shows that $3{,}049$ admit a direct certificate ($1{,}937$ with $0$ exclusions, $736$ with $1$, $376$ with $2$) and $56$ do not. Extending the $56$ uncertified words symbol by symbol yields counts $[56, 48, 18, 0]$ for runs of $1,2,3,4$ consecutive uncertified windows. Hence every dense cyclic contact word of odd length $\ge 7$ contains a certified $6$-site window (even at length $7$, its six sites are distinct and only its own matching is used). Transferring its matching and at most two forbidden pairs---dropping any pair whose two options lie on the same real single---completes the proof.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the finite case checks used in Cases~2 and~4 of Theorem~\ref{thm:two-exclusions}, verified by the companion script \texttt{verify\_marking.py}.}
+\label{tab:finite}
+\smallskip
+\begin{tabular}{@{}l r l@{}}
+\toprule
+Finite verification domain & Cases checked & Certified outcome \\
+\midrule
+Pentagon contact masks ($2^{10}-1$) & $1{,}023$ & Exclusions needed: $892$ ($0$), $130$ ($1$), $1$ ($2$) \\
+Dense $6$-site windows (no $00$) & $3{,}105$ & $3{,}049$ certified: $1{,}937$ ($0$), $736$ ($1$), $376$ ($2$) \\
+Consecutive uncertified $6$-windows & runs $1$--$4$ & Counts $[56, 48, 18, 0]$ (max run length $3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unified pin-trace network and simultaneous satisfiability}\label{sec:network}
+
+Let $\mathcal{S} \subseteq \mathcal{A}$ and $\mathcal{D} \subseteq \mathcal{A}$ denote the sets of single and double cycles in $\mathcal{A}$. A \emph{single option} is a pair $(U,x)$ with $U \in \mathcal{S}$ and $x \in V(U)$, representing placing the unique protected color $a_U \in P(U) \cap S$ at $x$. The vertices of the conflict graph $J$ are all single options, partitioned into parts $V_U = \{(U,x) : x \in V(U)\}$ of odd size $|V_U| \ge 5$.
+
+Build a finite Boolean system whose variables each carry four \emph{pins} $(\mathrm{pos},\mathrm{val}) \in \{0,1\}^2$:
+\begin{enumerate}
+  \item For each double site $(D,x)$ with palette $\{p,q\}$ and complementary hues $\{h,k\}$, one variable whose positions index $h,k$ and whose values index $p,q$.
+  \item For each single option $(U,x)$ and each direction $h \in S \setminus \{a_U\}$, one \emph{terminal} variable with a single externally usable pin $(0,1)$ (representing selection of $(U,x)$ in direction $h$) and three unused pins.
+  \item For each two-site disjunction request (Case~1 of Theorem~\ref{thm:two-exclusions}) requesting label $a \in \{p,q\}$ in hue $c$ at sites $x_0, x_1$ of $D$, one \emph{request} variable whose pins $(0,1)$ and $(1,0)$ encode its two alternatives, plus two unused pins.
+\end{enumerate}
+
+Define two matchings on the pin set:
+\begin{itemize}
+  \item \emph{Internal turns}: at every variable, pair $(0,0)$ with $(1,1)$ and $(0,1)$ with $(1,0)$.
+  \item \emph{External matching $E$}:
+  \begin{itemize}
+    \item For every genuine link $e = xy$ of hue $h$ between cycles $R_1, R_2 \in \mathcal{A}$ sharing $a \in S$, join the $(h,a)$ pins of $R_1$ at $x$ and $R_2$ at $y$.
+    \item For every virtual edge $xy$ of hue $c$ on $D \in \mathcal{D}$, join $(c,p)$ at $(D,x)$ to $(c,p)$ at $(D,y)$ and $(c,q)$ at $(D,x)$ to $(c,q)$ at $(D,y)$.
+    \item For every disjunction request for $a$ (with opposite label $\bar a$) in hue $c$ on $x_0, x_1$ of $D$, join request pin $(0,1)$ to pin $(c,\bar a)$ of $(D,x_0)$ and request pin $(1,0)$ to pin $(c,\bar a)$ of $(D,x_1)$.
+  \end{itemize}
+\end{itemize}
+
+\begin{lemma}[Matching and conserved partition invariant]\label{lem:pin-invariants}
+The external edges $E$ form a matching on the pin set, and there exists a tag function $\pi$ on all pins such that:
+\begin{enumerate}
+  \item $\pi$ is constant across every external edge in $E$ and every internal turn;
+  \item at every variable and every value $b \in \{0,1\}$, $\pi(v,0,b) \ne \pi(v,1,b)$;
+  \item for each single option $(U,x)$, the active pins of its three direction variables receive pairwise distinct tags.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At any vertex $x$, at most one cycle carries a given protected color $a$ (Lemma~\ref{lem:disjoint}(1)) and at most one incident edge has hue $h$; virtual matchings and disjunction requests occupy genuinely free positions and never overlap in the same hue on $D$ (Theorem~\ref{thm:two-exclusions}). Hence $E$ is a matching.
+
+Assign every genuine or double pin $(h,a)$ the unordered bipartition
+\[
+  \pi(h,a) = \bigl\{\{h,a\},\; S \setminus \{h,a\}\bigr\}
+\]
+of $S = \{1,2,3,4\}$. Genuine links and virtual edges preserve $(h,a)$ and hence $\pi$. At a double site, internal turns swap $(h,p) \leftrightarrow (k,q)$ and $(h,q) \leftrightarrow (k,p)$, preserving $\pi$ since $\{k,q\} = S \setminus \{h,p\}$, whereas $(h,p)$ and $(k,p)$ have distinct bipartitions. On a request variable for $a$ in hue $c$, give both active pins $(0,1),(1,0)$ the tag $\pi(c,\bar a)$ and the two unused pins a fresh common tag; on a single terminal $(U,x,h)$, give $(0,1),(1,0)$ the tag $\pi(h,a_U)$ and the two unused pins a fresh common tag. Properties~(1)--(3) hold immediately.
+\end{proof}
+
+A \emph{trace} is a walk beginning and ending in $E$ that alternates edges of $E$ and internal turns. Because both are matchings and the turn partner of every single terminal pin has no external edge, each direction variable $(U,x,h)$ traces to at most one other single terminal. No trace can return to its starting pin (peeling repeated first and last matching edges of a closed odd alternating walk produces a self-loop in a matching), and no trace joins two directions of the same single option by Lemma~\ref{lem:pin-invariants}(3).
+
+Define the simple \emph{conflict graph} $J$ on all single options by joining options $(U_1,x_1)$ and $(U_2,x_2)$ on distinct singles $U_1 \ne U_2$ (merging parallel edges) whenever:
+\begin{enumerate}
+  \item[(C1)] $x_1 = x_2$ (physical coincidence);
+  \item[(C2)] $\{(U_1,x_1),(U_2,x_2)\}$ is one of the at most two forbidden pairs assigned to some double $D \in \mathcal{D}$ by Theorem~\ref{thm:two-exclusions}; or
+  \item[(C3)] some direction terminal of $(U_1,x_1)$ traces to a direction terminal of $(U_2,x_2)$.
+\end{enumerate}
+
+Given an independent transversal $I$ of $J$ selecting $(U,x_U) \in V_U$ for each $U \in \mathcal{S}$, form the \emph{live subnetwork} $D(I) \subseteq E$ by keeping: at each vertex occupied by $(U,x_U) \in I$, only the genuine-link edges on direction terminals of $(U,x_U)$; at each unoccupied vertex, only genuine-link edges on doubles through that vertex; and all virtual and disjunction-request edges. Each live edge $\{p,q\} \in D(I)$ imposes the $2$-SAT clause forbidding the two pin values simultaneously (implications $l_p \to l_q^*$ and $l_q \to l_p^*$, where $l^*$ denotes the opposite value at the same variable).
+
+\begin{lemma}[Live-pair partner property]\label{lem:live-pair}
+In $D(I) \subseteq E$, whenever both value pins $(v,\mathrm{pos},0)$ and $(v,\mathrm{pos},1)$ at one variable and position carry live edges, their remote endpoints in $D(I)$ belong to the same variable and position.
+\end{lemma}
+
+\begin{proof}
+Neither terminal variables nor fixed positions of request variables carry two external edges, so $v$ is a double site $(D,x)$ at a hue $h \in S \setminus P(D)$. No disjunction request can contribute to this pair: a request in hue $h$ uses only a single value pin $(h,\bar a)$ at each of its two genuinely free sites, and no other auxiliary or genuine constraint occupies hue $h$ on those sites. Virtual edges in hue $h$ join both value pins at $(D,x)$ to the same prescribed site $(D,y)$ at position $h$. Otherwise both are genuine $h$-links along the unique physical $h$-edge $xy$ in $C$. If $y$ is occupied by a selected single $(U,y) \in I$ (unique by~(C1)), only its terminal $(U,y,h)$ is live at $y$, which has just one active pin---impossible for two distinct live edges. Thus $y$ is unoccupied, and by Proposition~\ref{prop:disjoint-doubles} (indeed, even because $S \setminus \{h\}$ has size~$3$) at most one double passes through $y$, so both remote pins lie on that double at position~$h$.
+\end{proof}
+
+\begin{theorem}[Simultaneous Boolean extension]\label{thm:solve-network}
+Every independent transversal $I$ of $J$ extends to a Boolean assignment satisfying all clauses of $D(I)$ and setting every direction terminal of every selected option in $I$ to~$1$. Consequently, if $J$ has an independent transversal, then $\mathcal{A}$ admits a compatible placement satisfying~\textup{(M1)} and~\textup{(M2)}.
+\end{theorem}
+
+\begin{proof}
+We first prove by induction on $m$ that every implication walk $l_0 \to \dots \to l_m$ in $D(I)$ satisfies either $l_0 = l_m$ or admits a trace in $D(I)$ from a pin of $l_0$ to a pin of $l_m^*$. The case $m = 0$ is immediate. For $m \ge 1$, suppose the claim holds for $l_0 \to \dots \to l_{m-1}$, and let the final implication $l_{m-1} \to l_m$ arise from a live edge $\{r,s\} \in D(I)$, where $r$ is a pin of $l_{m-1}$ and $s$ is a pin of $l_m^*$. If $l_0 = l_{m-1}$, then the single edge $\{r,s\}$ is a trace in $D(I)$ from a pin of $l_0$ to a pin of $l_m^*$. Otherwise, let $\gamma$ be a trace in $D(I)$ from a pin $p_0$ of $l_0$ to a pin $q$ of $l_{m-1}^*$. Since $q$ and $r$ lie on the same variable with opposite values:
+\begin{itemize}
+  \item If $q$ and $r$ have opposite positions, appending the internal turn $(q,r)$ and the live edge $\{r,s\}$ extends $\gamma$ to a trace in $D(I)$ from $p_0$ to $s$.
+  \item If $q$ and $r$ share a position, let $\{p',q\} \in D(I)$ be the last edge of $\gamma$. By Lemma~\ref{lem:live-pair}, $p'$ and $s$ share a variable and position; since $E$ is a matching and $q \ne r$, they have opposite values. If $\gamma$ consists of the single edge $\{p',q\}$, then $p' = p_0$ has literal $l_0$, so $l_m^* = l_0^*$ and hence $l_0 = l_m$. Otherwise, $\gamma$ ends with an internal turn $(z,p')$ followed by $\{p',q\}$; because internal turns flip both position and value, $z$ has the same variable and value as $s$ and is therefore a pin of $l_m^*$, so the prefix of $\gamma$ ending at $z$ is a trace in $D(I)$ from $p_0$ to a pin of $l_m^*$.
+\end{itemize}
+Since $D(I) \subseteq E$, every trace in $D(I)$ is also a trace in $E$.
+
+Two consequences follow:
+\begin{enumerate}
+  \item \emph{No literal $l$ implies $l^*$.} Otherwise a trace joins two pins of $l$; Lemma~\ref{lem:pin-invariants}(1)--(2) forces them to coincide, contradicting the absence of closed traces.
+  \item \emph{No requested terminal literal implies the opposite of another.} Let $A_0$ be the set of true literals $(v,1)$ on all direction terminals of options in $I$. An implication from $(v_1,1)$ to $(v_2,0)$ gives a trace between their unique active pins, contradicting independence of $I$ via~(C3) if they lie on distinct singles, or Lemma~\ref{lem:pin-invariants}(3) and no closed traces if they lie on the same selected option.
+\end{enumerate}
+
+Extend $A_0$ variable by variable while preserving the invariant that no member of $A$ implies $l^*$ for any $l \in A$: for an unassigned variable $w$, include $(w,1)$ if some element of $A$ implies $(w,1)$, and include $(w,0)$ otherwise. By contraposition and~(1), the invariant is preserved at each step. The completed assignment satisfies every live edge $\{p,q\} \in D(I)$ (having both pins in $A$ violates the invariant in one step) and sets all terminals in $A_0$ to~$1$.
+
+Assign each single $U \in \mathcal{S}$ its mark at $x_U$. On each double $D \in \mathcal{D}$, the binary labeling obeys the auxiliary constraints and $I$ respects~(C1) and~(C2), so Theorem~\ref{thm:two-exclusions} provides an unoccupied rim edge $xy \in E(D)$ with opposite labels carrying the two marks of $D$. Condition~(M1) holds by~(C1), unoccupiedness of double edges, and Proposition~\ref{prop:disjoint-doubles}. For~(M2), any edge $uv \in E(G)$ joining two vertices marked with the same protected color $a \in S$ is a genuine link of some hue $h < a$ (Lemma~\ref{lem:link-priority}); since each endpoint is marked either by its occupying single or (if unoccupied) by its double, the corresponding genuine-link edge between their $(h,a)$ pins is live in $D(I)$ and forbids both marks simultaneously. Hence $\mathcal{A}$ admits a compatible placement.
+\end{proof}
+
+\section{Subcubic density, chain filling, and proof of Theorem~\ref{thm:main}}\label{sec:transversal}
+
+\begin{lemma}[Maximum degree at most three]\label{lem:delta3}
+The conflict graph $J$ satisfies $\Delta(J) \le 3$.
+\end{lemma}
+
+\begin{proof}
+Let $u = (U,x)$ be a single option with protected color $a \in S$. In each direction $h \in S \setminus \{a\}$, $u$ has at most one ordinary conflict (from~(C1) or~(C3)): a single carrying $h$ through $x$ produces one~(C1) conflict and precludes any genuine $h$-link at $x$ (Lemma~\ref{lem:link-priority}); otherwise the terminal $(U,x,h)$ has at most one trace partner~(C3).
+
+If $x$ lies on a double $D \in \mathcal{D}$, $D$ is unique by Proposition~\ref{prop:disjoint-doubles}. Its two protected colors block two directions of $S \setminus \{a\}$ from both genuine links and meeting singles, leaving at most $1$ ordinary conflict plus at most $2$ exclusions~(C2) from $D$, so $d_J(u) \le 3$. If $x$ lies on no double, $u$ receives no~(C2) exclusions and has at most $3$ ordinary conflicts.
+\end{proof}
+
+Since $\Delta(J) \le 3$, every $N$-vertex induced subgraph $H$ of $J$ already satisfies $3N - |E(H)| \ge \tfrac{3}{2}N$, which meets the target $9r$ whenever the $r$ parts have average size at least~$6$. Only $5$-cycles can fall short, and the geometric core of the next bound is that a pentagon avoiding doubles can sustain five incidences in one hue only by concentrating all five genuine links onto a single cycle of length at least~$11$ (Lemma~\ref{lem:annulus}(2)) or all five coincidences onto a single cycle of length at least~$7$, transferring the required excess from long cycles to pentagons.
+
+\begin{proposition}[Union density bound]\label{prop:density}
+For every nonempty subfamily $\mathcal{B} \subseteq \mathcal{S}$ of single cycles, letting $J_{\mathcal{B}}$ be the subgraph of $J$ induced by $\bigcup_{U \in \mathcal{B}} V_U$, $r = |\mathcal{B}|$, and $N = |V(J_{\mathcal{B}})|$, we have
+\begin{equation}\label{eq:density}
+  2|E(J_{\mathcal{B}})| \le 6N - 18r.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $s$ be the number of pentagons ($|V(U)| = 5$) and $\ell$ the number of longer singles ($|V(U)| \ge 7$) in $\mathcal{B}$, with total length $L$ on the longer singles, so $r = s + \ell$ and $N = 5s + L$.
+
+First suppose a pentagon $U \in \mathcal{B}$ meets a double $D \in \mathcal{D}$. Two distinct doubles meeting $U$ would share a protected color outside $P(U)$ and require contacts at cyclic distance at least $3$ on a $5$-cycle, contradicting Lemma~\ref{lem:contact-spacing}(2); thus $D$ is unique. Set $X = V(U) \cap V(D) \ne \varnothing$, so $|N[X]| \ge 3$ on $U$. For each hue $h \in P(D)$, no genuine $h$-link leaves $N[X]$ (Lemma~\ref{lem:contact-spacing}(1)) and no other cycle carrying $h$ meets $U$ (Lemma~\ref{lem:contact-spacing}(2)). Hence $U$ has at most $5 - |N[X]| \le 2$ ordinary incidences in each hue of $P(D)$ and at most $5$ in the remaining hue, plus at most $2$ exclusions~(C2) from $D$, giving degree sum at most $9 + 2 = 11 < 12$.
+
+Now suppose a pentagon $U \in \mathcal{B}$ meets no double. It has no~(C2) exclusions and three ordinary directions $h \in S \setminus \{a_U\}$. In a fixed direction $h$, sites sending a genuine $h$-link and sites coinciding with an $h$-bearing single are disjoint (Lemma~\ref{lem:link-priority}) and nonadjacent on $U$ (Lemma~\ref{lem:contact-spacing}(1)). Thus if all $5$ sites of $U$ contribute an incidence in direction $h$, all $5$ are of one type:
+\begin{itemize}
+  \item \emph{Five genuine $h$-links.} Lemma~\ref{lem:concentration} forces all $5$ links onto a single equal-palette cycle $E \in \mathcal{A}$ (necessarily a single), terminating directly at single terminals of $E$, and Lemma~\ref{lem:annulus}(2) forces $|V(E)| \ge 11$.
+  \item \emph{Five coincidences with $h$-bearing singles.} Lemma~\ref{lem:contact-spacing}(2) forces all $5$ contacts onto one single cycle $E \in \mathcal{A}$. Since $G$ is $K_5$-free, $U$ and $E$ cannot be two edge-disjoint $5$-cycles on the same $5$ vertices, so $|V(E)| \ge 7$ and the $5$ contacts are distinct sites of $E$.
+\end{itemize}
+Call such a $5$-incidence direction \emph{full}, and let $B$ count the total number of full-direction incidences from pentagons in $\mathcal{B}$ whose far endpoints lie in $\mathcal{B}$ (before merging duplicates). Any non-full direction contributes at most $4$, and any full direction retaining $b \in \{0,\dots,5\}$ incidences inside $J_{\mathcal{B}}$ contributes $b \le 4 + b/5$. Summing over all $s$ pentagons yields
+\[
+  \sum_{U \text{ pentagon}} \sum_{u \in V_U} d_{J_{\mathcal{B}}}(u) \le 12s + \frac{B}{5}.
+\]
+
+At a receiving long single $E \in \mathcal{B}$ of length $n \ge 7$, each site $y \in V(E)$ has three hue slots $S \setminus \{a_E\}$. A full-direction link of hue $h$ from a pentagon $U$ with $P(U) = P(E)$ arrives along the unique $h$-edge at $y$, uniquely identifying $U$; a full-direction coincidence from a pentagon $U$ uses the slot $a_U$ at $y$, which cannot also host a genuine $a_U$-link (Lemma~\ref{lem:link-priority}) and uniquely identifies $U$. Hence no slot at $y$ is charged twice. If $n = 7$, $E$ receives no full $5$-link direction ($n < 11$) and at most one other single passes through each site $y$ (each single uses one unprotected color from $\{5,6\}$), giving at most $7 \le 15(7) - 90$ incoming full incidences. If $n \ge 9$, $E$ receives at most $3n \le 15n - 90$ incoming full incidences. Summing over all $\ell$ long singles gives $B \le 15L - 90\ell$. Combining with Lemma~\ref{lem:delta3} on the long parts yields
+\begin{align*}
+  2|E(J_{\mathcal{B}})|
+  &= \sum_{u \in V(J_{\mathcal{B}})} d_{J_{\mathcal{B}}}(u)
+  \le \Bigl(12s + \frac{15L - 90\ell}{5}\Bigr) + 3L \\
+  &= 12s + 6L - 18\ell
+  = 6(5s + L) - 18(s + \ell)
+  = 6N - 18r. \qedhere
+\end{align*}
+\end{proof}
+
+For any finite simple graph $H$ with $\Delta(H) \le 3$, define the potential $P(H) = 3|V(H)| - |E(H)|$. Proposition~\ref{prop:density} states precisely that $P(J_{\mathcal{B}}) \ge 9|\mathcal{B}|$ for every nonempty $\mathcal{B} \subseteq \mathcal{S}$.
+
+\begin{lemma}[Subcubic explosion bound]\label{lem:explosion}
+Let $H$ be a finite simple graph with $\Delta(H) \le 3$ and no isolated vertices. Pick a vertex $x$ of minimum degree $d(x)$ and a neighbor $y$ of $x$. Set $T = N_H(x) \cup N_H(y)$, $t = |T|$, and let $b$ count all edges of $H$ having at least one endpoint in $T$. Then $3t - b \le 9$, i.e., $P(H - T) \ge P(H) - 9$.
+\end{lemma}
+
+\begin{proof}
+Clearly $t \le d(x) + d(y)$, $b \ge d(y)$, and summing degrees in $T$ gives $2b \ge \sum_{v \in T} d(v) \ge t\,d(x) + d(y) - d(x)$. If $d(x) = 1$, then $t \le 4$, and $t = 4$ forces $d(y) = 3 \le b$, so $3t - b \le 9$. If $d(x) = 2$, then $t \le 5$; for $t = 4$ we get $2b \ge 8$ ($b \ge 4$), and for $t = 5$ necessarily $d(y) = 3$, giving $2b \ge 11$ ($b \ge 6$), so $3t - b \le 9$ in all cases. If $d(x) = 3$, then $H$ is $3$-regular with $t \le 6$ and $2b \ge 3t$, giving $3t - b \le \tfrac{3}{2}t \le 9$.
+\end{proof}
+
+\begin{theorem}[Chain filling and independent transversal]\label{thm:transversal}
+Let $J$ be a finite simple graph with $\Delta(J) \le 3$, partitioned into nonempty parts $\{V_i\}_{i \in \mathcal{S}}$. If $P(J_{\mathcal{B}}) \ge 9|\mathcal{B}|$ for every nonempty $\mathcal{B} \subseteq \mathcal{S}$, then $J$ admits an independent transversal.
+\end{theorem}
+
+\begin{proof}
+For any finite simple graph $H$, work in the augmented $\F_2$ chain complex $C_*(I(H);\F_2)$ of its independence complex $I(H)$, graded by face cardinality so that $C_j(I(H);\F_2)$ ($j \ge 0$) has basis $\{[\sigma] : \sigma \in I(H),\, |\sigma| = j\}$ (corresponding to $\widetilde{C}_{j-1}(I(H);\F_2)$ in standard homological grading), with boundary $\partial [\sigma] = \sum_{v \in \sigma}[\sigma \setminus \{v\}]$ for $\sigma \ne \varnothing$ and $\partial [\varnothing] = 0$; then $\partial^2 = 0$.
+
+\smallskip\noindent\emph{Claim.} Whenever $\Delta(H) \le 3$ and $P(H) \ge 9k$ ($k \ge 0$), every homogeneous cycle $z \in C_j(I(H);\F_2)$ with $0 \le j \le k - 1$ is the boundary of a chain $b \in C_{j+1}(I(H);\F_2)$.
+
+Induct on $|V(H)| + |E(H)|$ simultaneously for all $k \ge 0$. For $k = 0$ or $H$ empty, the claim is vacuous. If $H$ has an isolated vertex $w$, coning with $w$ stays inside $I(H)$ and satisfies $\partial(w * z) = z + w * \partial z = z$. Otherwise pick $xy \in E(H)$ and $T = N_H(x) \cup N_H(y)$ as in Lemma~\ref{lem:explosion}, so $P(H - xy) = P(H) + 1 \ge 9k$ and $P(H - T) \ge P(H) - 9 \ge 9(k-1)$. For $k \ge 1$ and a cycle $z \in C_j(I(H);\F_2)$ with $0 \le j \le k-1$, induction on $H - xy$ produces $b' \in C_{j+1}(I(H-xy);\F_2)$ with $\partial b' = z$. If $j = 0$, every face in $b'$ is a singleton, so $b'$ already lies in $C_1(I(H);\F_2)$ and we take $b = b'$. Assume now $j \ge 1$, and decompose $b' = b_0 + \{x,y\} * c$, where $b_0 \in C_{j+1}(I(H);\F_2)$ and $c \in C_{j-1}(I(H - T);\F_2)$. Since $\partial b' = z$ contains no face with both $x$ and $y$, the $\{x,y\} * \partial c$ component vanishes, so $\partial c = 0$. Because $0 \le j - 1 \le (k-1)-1$, induction on $H - T$ yields $d \in C_j(I(H-T);\F_2)$ with $\partial d = c$. Setting
+\[
+  b = b' + \partial\bigl(\{x,y\} * d\bigr) = b_0 + (\{x\} * d) + (\{y\} * d)
+\]
+cancels $\{x,y\} * c$ over $\F_2$; because faces of $d$ avoid $T$, both $\{x\} * d$ and $\{y\} * d$ lie in $I(H)$, giving $b \in C_{j+1}(I(H);\F_2)$ with $\partial b = z$.
+
+\smallskip\noindent\emph{Transversal.} Inductively build for each $\mathcal{B} \subseteq \mathcal{S}$ a homogeneous chain $c_{\mathcal{B}} \in C_{|\mathcal{B}|}(I(J_{\mathcal{B}});\F_2)$ starting from the basis chain $c_\varnothing = [\varnothing] \in C_0$ such that $\partial c_{\mathcal{B}} = \sum_{i \in \mathcal{B}} c_{\mathcal{B} \setminus \{i\}}$ for $\mathcal{B} \ne \varnothing$. The right-hand side is a cycle over $\F_2$ (every double deletion cancels), so $P(J_{\mathcal{B}}) \ge 9|\mathcal{B}|$ and the Claim supply $c_{\mathcal{B}}$. Let $\Phi$ map each basis face $[\sigma]$ to the basis element $[\mathcal{B}_\sigma]$ indexed by the set of parts $\sigma$ meets if its vertices lie in distinct parts, and to $0$ otherwise. Then $\Phi$ commutes with $\partial$: on a face with one repeated part, the two boundary terms deleting one vertex of that pair share the same image and cancel over $\F_2$; with higher multiplicity or two repeated parts, all boundary terms map to~$0$. By induction on $|\mathcal{B}|$, $\Phi(c_{\mathcal{B}}) = [\mathcal{B}]$ (for $\mathcal{B} \ne \varnothing$, $\Phi(c_{\mathcal{B}})$ is supported on the single basis element $[\mathcal{B}]$ and $\partial\Phi(c_{\mathcal{B}}) = \Phi(\partial c_{\mathcal{B}}) = \sum_{i \in \mathcal{B}}[\mathcal{B} \setminus \{i\}] \ne 0$). Taking $\mathcal{B} = \mathcal{S}$ gives $\Phi(c_{\mathcal{S}}) = [\mathcal{S}] \ne 0$, so $c_{\mathcal{S}}$ contains an independent transversal of $J$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:transversal} can also be deduced for arbitrary nonempty part sizes from Haxell and Wdowinski~\cite[Theorems~7 and~8]{HW23}, using their graph parameter $\eta(H) = \operatorname{conn}(I(H)) + 2$: for any nonempty $\mathcal{B} \subseteq \mathcal{S}$ with $r = |\mathcal{B}|$, let $H = J_{\mathcal{B}}$ have $n$ vertices, $e$ edges, and maximum degree $d \le 3$. If $d = 0$, the independence complex $I(H)$ is a simplex; if $1 \le d \le 3$ and $\eta(H) \le k := r - 1$, then \cite[Theorem~8]{HW23} and handshaking give $dn - d^2k \le e \le dn/2$, hence $n \le 2dk$ and
+\[
+  3n - e \le (3 - d)n + d^2k \le (6d - d^2)k \le 9(r - 1),
+\]
+contradicting $P(H) \ge 9r$. Thus $\eta(J_{\mathcal{B}}) \ge r$ for all nonempty $\mathcal{B}$, and \cite[Theorem~7]{HW23} yields an independent transversal. The $\F_2$ chain-complex argument above is self-contained and constructs the transversal directly.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:planar}]
+Let $G$ be a finite simple $4$-colorable graph with $\Delta(G) \le 6$ containing no $K_{3,3}$-subdivision. Adding a disjoint $6$-edge star if needed preserves all hypotheses and gives $\Delta(G) = 6$. Take a triangle-minimal ranked scheme $(C,\mu)$ and its complete selected cycle family $\mathcal{F}$. By Theorem~\ref{thm:notri}, every protected cycle in $\mathcal{F}$ has odd length at least~$5$.
+
+If $\mathcal{F}$ had no compatible placement satisfying~(M1)--(M2), let $\mathcal{A} \subseteq \mathcal{F}$ be an inclusion-minimal unmarkable subfamily. Every member of $\mathcal{A}$ is protected (length $\ge 5$), and by Proposition~\ref{prop:disjoint-doubles} doubles in $\mathcal{A}$ are pairwise vertex-disjoint. Applying Theorem~\ref{thm:two-exclusions} to each double yields the pin network and conflict graph $J$ on the options of the single cycles in $\mathcal{S} \subseteq \mathcal{A}$ of Section~\ref{sec:network}. By Lemma~\ref{lem:delta3} and Proposition~\ref{prop:density}, $\Delta(J) \le 3$ and $P(J_{\mathcal{B}}) \ge 9|\mathcal{B}|$ for every nonempty $\mathcal{B} \subseteq \mathcal{S}$. Thus $J$ admits an independent transversal $I$ (trivially if $\mathcal{S} = \varnothing$, and by Theorem~\ref{thm:transversal} otherwise). By Theorem~\ref{thm:solve-network}, $I$ extends to a compatible placement on $\mathcal{A}$, contradicting minimality.
+
+Hence $\mathcal{F}$ admits a compatible placement, and Proposition~\ref{prop:sufficiency} produces a proper total $8$-coloring of $G$, proving Theorem~\ref{thm:main}. Corollary~\ref{cor:planar} follows immediately from Theorem~\ref{thm:main}, the Four Color Theorem~\cite{RSST97}, Kuratowski's theorem~\cite{Kur30}, and the settled cases $\Delta \le 5$~\cite{Kos96}, $\Delta = 7$~\cite{SZ99}, and $\Delta \ge 8$~\mbox{\cite{Bor89,Yap96}}.
+\end{proof}
+
+\section*{Companion files}
+
+The standalone Python script \texttt{verify\_marking.py} checking the finite cases in Table~\ref{tab:finite}, together with a companion Lean~4 formalization of Theorem~\ref{thm:main} and the $\Delta \le 6$ planar bound of Corollary~\ref{cor:planar}, is archived at \url{https://github.com/zxcipo753/planar-total-coloring-d6} and on Zenodo (\mbox{\href{https://doi.org/10.5281/zenodo.24830337}{\nolinkurl{doi:10.5281/zenodo.24830337}}}).
+
+\section*{Author contributions and use of AI}
+
+Both authors conceived the project, directed the research strategy and proof revisions, reviewed the mathematical arguments and theorem statements, and take full responsibility for the paper. Under the authors' direction, OpenAI Codex was used to assist with proof exploration, case analysis, finite verification scripts, and the companion Lean~4 formalization; Google Gemini assisted with independent proof auditing, literature checks, and manuscript preparation.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1.5pt}
+
+\bibitem{Beh65}
+M.~Behzad,
+\emph{Graphs and their chromatic numbers},
+Ph.D.\ thesis, Michigan State University, 1965.
+
+\bibitem{Bor89}
+O.~V. Borodin,
+On the total coloring of planar graphs,
+\emph{J.\ Reine Angew.\ Math.} \textbf{394} (1989), 180--185.
+
+\bibitem{Cah07}
+I.~Cahit,
+A unified spiral chain coloring algorithm for planar graphs,
+preprint (2007), \arxivref{0710.2066}.
+
+\bibitem{HW23}
+P.~Haxell and R.~Wdowinski,
+Degree criteria and stability for independent transversals,
+\emph{J.\ Graph Theory} \textbf{106} (2024), no.~2, 352--371; also \arxivref{2305.10595}.
+
+\bibitem{Kos96}
+A.~V. Kostochka,
+The total chromatic number of any multigraph with maximum degree five is at most seven,
+\emph{Discrete Math.} \textbf{162} (1996), 199--214.
+
+\bibitem{Kur30}
+K.~Kuratowski,
+Sur le probl\`eme des courbes gauches en topologie,
+\emph{Fund.\ Math.} \textbf{15} (1930), 271--283.
+
+\bibitem{MS12}
+V.~V. Mkrtchyan and E.~Steffen,
+Maximum $\Delta$-edge-colorable subgraphs of class~II graphs,
+\emph{J.\ Graph Theory} \textbf{70} (2012), 473--482; also \arxivref{1002.0783}.
+
+\bibitem{RSST97}
+N.~Robertson, D.~P. Sanders, P.~Seymour, and R.~Thomas,
+The four-colour theorem,
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{70} (1997), 2--44.
+
+\bibitem{Ros71}
+M.~Rosenfeld,
+On the total coloring of certain graphs,
+\emph{Israel J.\ Math.} \textbf{9} (1971), 396--402.
+
+\bibitem{SZ99}
+D.~P. Sanders and Y.~Zhao,
+On total $9$-coloring planar graphs of maximum degree seven,
+\emph{J.\ Graph Theory} \textbf{31} (1999), 67--73.
+
+\bibitem{SFZ25}
+R.~Su, G.~Fang, and E.~Zhu,
+The Total Coloring Conjecture holds for planar graphs without three special subgraphs,
+preprint (2025), \arxivref{2507.12737}.
+
+\bibitem{Vij71}
+N.~Vijayaditya,
+On total chromatic number of a graph,
+\emph{J.\ London Math.\ Soc.\ (2)} \textbf{3} (1971), 405--408.
+
+\bibitem{Viz68}
+V.~G. Vizing,
+Some unsolved problems in graph theory,
+\emph{Uspekhi Mat.\ Nauk} \textbf{23} (1968), 117--134; English transl.\ in \emph{Russian Math.\ Surveys} \textbf{23} (1968), 125--141.
+
+\bibitem{Yap96}
+H.~P. Yap,
+\emph{Total Colourings of Graphs},
+Lecture Notes in Mathematics, vol.~1623, Springer, Berlin, 1996.
+
+\bibitem{Zhu26}
+E.~Zhu,
+Total eight-colorings of maximal planar graphs of maximum degree six,
+preprint (2026), \arxivref{2610.32717}.
+
+\bibitem{ZZX26}
+E.~Zhu, Y.~Zhou, and J.~Xu,
+Total-coloring of planar graphs with maximum degree $6$ and without prescribed $4$-cycles,
+preprint (2026), \arxivref{2609.19503}.
+
+\end{thebibliography}
+
+\end{document}

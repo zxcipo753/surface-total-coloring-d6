@@ -1,0 +1,21 @@
+check_tight_trees
+Tight-tree recurrence: 11 reachable half-tree states, 121 ordered joins.
+check_two_centers
+Two-center star geometries: 52 canonical point assignments: 979 signed leaf matchings: 52154
+check_adjacent_centers
+Consecutive releases: geometries 11 assignments 164 signed matchings 4683
+check_signed_paths
+{'direct final edge': 150, 'direct transitions': 120, 'ordinary final edge': 1200, 'ordinary transitions': 960, 'asynchronous endpoint choices': 1248, 'single roots': 120, 'constant-list cycle checks': 12}
+check_compressed_cores
+Compressed polynomial witnesses: {'odd-cycle controls': 2, 'cycle': 1444, 'cycle and one edge': 916, 'digon controls': 4}
+check_signed_cores
+{'signed bounded cores': 2602, 'bare cycle parity controls': 68, 'digons': 8, 'closed perfect-list transitions': 36, 'reachable tight states': 48, 'singleton loops': 24}
+check_closed_sources
+Constructed closed-source edge assignments: {'reciprocal pair': 900, 'three-vertex parallel cycle': 27000, 'longer parallel cycle': 1020}
+check_release_sources
+Source test against direct enumeration: {'neutral-seeded forest': 2999, 'three-or-more': 610, 'requires a closed-source seed': 1}
+check_marked_construction
+{'signed paths': 7, 'graphs': 32, 'roots': 130, 'cubic marks': 77, 'dependent inputs': 11, 'incidence components meeting cubic marks': 55, 'signed cycles': 3}
+check_colours
+Replayed all 18 named total colourings. Independence number of T11 is at most two.
+All finite checks completed.

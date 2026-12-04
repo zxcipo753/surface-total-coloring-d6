@@ -1,43 +1,31 @@
-# Total eight-colorings of four-colorable graphs on the projective plane and the torus
+# Total coloring of graphs on the projective plane
 
-Peiwei Wu and Qian Peng, *Total eight-colorings of four-colorable graphs on the projective plane and the torus*, v1.0.0, Zenodo (2026). [Version DOI: 10.5281/zenodo.24837190](https://doi.org/10.5281/zenodo.24837190)
+Peiwei Wu and Qian Peng. Version 2.0.0, 5 December 2026. [Cite the versioned preprint](https://doi.org/10.5281/zenodo.24846368).
 
-[Read the paper](surface-total-coloring-d6.pdf) · [LaTeX source](surface-total-coloring-d6.tex) · [Download the verification package](https://github.com/zxcipo753/surface-total-coloring-d6/releases/tag/v1.0.0)
+[Read the paper](projective-plane-total-coloring-d6.pdf) · [LaTeX source](projective-plane-total-coloring-d6.tex) · [Verification and reproduction](projective-checks/README.md)
 
-Every finite simple four-colorable graph of maximum degree at most six that embeds on the projective plane or the torus has a proper total coloring with eight colors. The embedding may have arbitrary edge-width or girth. The same conclusion holds for every graph of maximum degree at most six on either surface containing a six-clique. On the projective plane the outstanding case consists of five-chromatic graphs of maximum degree six without a six-clique.
+## Result
 
-## The packing theorem
+Every finite simple graph embeddable in the projective plane with maximum degree at most six admits a proper total coloring with eight colors. Combining the degree-six case with the known results through degree five, the projective-plane degree-seven theorem of Sanders and Zhao, and Zhao's bound from degree eight proves the Total Coloring Conjecture on the projective plane.
 
-Four-colorability and maximum degree at most six suffice whenever the graph contains no two vertex-disjoint subdivisions of $K_{3,3}$. In the planar construction, a single such subdivision could obstruct either of two steps. The packing hypothesis bounds the number of odd cycles whose Kempe rotations interact. A five-spoke obstruction in the count for an independent transversal forms a Petersen graph. The possible Petersen graphs contribute at most twelve extra incidences, within the strict density bound. Section 5 deduces the two surface statements and proves the six-clique extension.
+Cutting along a shortest one-sided curve gives a four-coloring off a set of exceptional vertices. The proof restores those vertices using four protected edge matchings. A list-coloring argument prepares the two ends of each residual path before the vertices receive their colors. When two exceptional vertices are adjacent along a residual edge, the pair condition at the ends of that path changes to a complement condition.
 
-## Reproduce the verification
+On the torus the eight-color bound holds for every six-regular simple graph and its subgraphs, for hosts in this degree range with chromatic number at least six, and for hosts that become four-colorable on deletion of at most two vertices. The general nonregular five-chromatic toroidal case remains open here.
 
-From the repository root, run the finite checks with Python 3. They use only the standard library.
+## Verification
 
-```sh
-python3 -B verification/verify_geometry.py
-python3 -B verification/clique/verify_clique.py
-python3 -B foundation/verify_marking.py
-```
+The finite part of the short-curve argument checks 52,154 signed matchings for two disjoint releases and 4,683 for consecutive releases. Independent tests cover the path transitions and polynomial calculations. The staged construction also rebuilds 32 complete total colorings, including instances with a signed path and instances with a signed cycle.
 
-The geometry check tests all 120 labeled spoke matchings. The ten with no aligned pair admit the nine-path subdivision exhibited in Section 4. It also replays the odd-cycle construction at orders 7 through 201 and checks interacting rotations at orders 7 and 9. The proof for all odd orders is in Section 3. The six-clique checker validates 187 representative edge colorings, expands their orbits and decides every one of the 117,649 labeled boundary assignments.
+Lean 4 checks the readout from a four-colorable unmarked subgraph, the strict counting bound used for the marking, and four finite palette theorems. The shortest-curve reduction, general list lemma and composition into the main graph theorem are proved in the manuscript. The reproduction guide gives the precise coverage and commands.
 
-For the Lean checks, use Lean 4.35.0 and Mathlib at commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. With Git and elan installed, a fresh Mathlib checkout can be prepared as follows.
+## Previous version
 
-```sh
-git clone https://github.com/leanprover-community/mathlib4.git
-git -C mathlib4 checkout 56a005855ea17e0b0958f73ec801ae140b0a1679
-(cd mathlib4 && lake exe cache get)
-python3 -B verification/verify_lean.py mathlib4
-python3 -B foundation/verify_lean.py mathlib4
-```
+Version 1.0.0 proves the four-colorable and six-clique cases on both surfaces. Its [paper](surface-total-coloring-d6.pdf), [version-specific DOI](https://doi.org/10.5281/zenodo.24837190), and the [versioned planar foundation](https://doi.org/10.5281/zenodo.24836232) are available separately. The [concept DOI](https://doi.org/10.5281/zenodo.24837189) identifies the version history.
 
-The incremental replay checks eight modules and audits fifteen declarations. It covers the finite simultaneous-choice estimate, the odd matching and incidence inequalities, and the strict subcubic independent-transversal theorem. The geometric interpretation of the counts, the identification of the Petersen systems, the surface deduction, and the six-clique extension are proved in the paper. The frozen foundation replay checks 92 modules and audits 210 declarations. Each driver compiles into a temporary directory and invokes the independent Lean kernel checker. [Incremental replay transcript](verification/lean-replay.txt) · [Versioned planar foundation](https://doi.org/10.5281/zenodo.24836232)
+## Author contributions and use of AI
 
-Build the manuscript from the repository root with `tectonic surface-total-coloring-d6.tex`. The release PDF was built with Tectonic 0.17.0.
+Peiwei Wu and Qian Peng authored the planar and surface constructions used here. Their research brief singled out five-chromatic projective-planar hosts and asked whether the four-color construction could survive local precoloring at the remaining vertices. Qian Peng handles correspondence. OpenAI Codex developed the shortest-curve reduction, the signed list and path arguments, and the release selection proof. It searched the literature, implemented and ran the computational checks, and drafted and revised the manuscript.
 
-## Authors and reuse
+Correspondence: Qian Peng, qianpeng@student.unimelb.edu.au. ORCID: [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485).
 
-[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485) authored the planar coloring construction used here. The research brief identified the two surface obstructions and supplied the six-clique reduction. Qian Peng handles correspondence at `qianpeng@student.unimelb.edu.au`. OpenAI Codex developed the rotation and counting arguments, checked them against the planar construction, implemented the additional verification, and drafted and revised the paper.
-
-The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code and verification scripts use the [MIT license](LICENSE).
+The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The verification code uses the [MIT license](LICENSE).

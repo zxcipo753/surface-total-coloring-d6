@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,float,needspace}
+\usepackage[letterpaper,left=1in,right=1in,top=.88in,bottom=.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total coloring of graphs on the projective plane},pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={total coloring, projective plane, maximum degree six, list edge coloring, toroidal graphs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RP}{\mathbb{RP}^{2}}
+\newcommand{\tot}{\chi^{\prime\prime}}
+\newcommand{\dH}{d_H}
+\newcommand{\comp}[1]{\overline{#1}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Total coloring of graphs on the projective plane}
+\author{\href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}\qquad
+\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}\thanks{\raggedright ORCID identifiers:
+\href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669} (Wu) and
+\href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485} (Peng).\newline
+Correspondence: \mbox{\href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}}.}}
+\date{Version 2.0.0 \(\cdot\) 5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite simple projective-planar graph of maximum degree at most six admits a total coloring with eight colors. Together with the known bounds in the other degrees, this proves the Total Coloring Conjecture on the projective plane. Cutting along a shortest one-sided curve leaves a four-colorable graph after alternate sites have been deleted. To restore the deleted vertices, we preserve four edge matchings and recolor selected edges at their ends. A list-coloring lemma prescribes compatible pairs of available colors at the ends of arbitrarily many paths. An edge between two deleted sites changes one of the pair conditions to a complement condition. We also obtain the eight-color bound for six-regular toroidal graphs and for toroidal graphs of maximum degree at most six with chromatic number at least six.
+\end{abstract}
+\noindent\textbf{Keywords.} Total coloring, projective plane, list edge coloring, toroidal graphs.\\
+\textbf{2020 Mathematics Subject Classification.} Primary 05C15. Secondary 05C10.
+
+\section{Introduction}
+A total coloring assigns colors to the vertices and edges of a graph. Adjacent vertices, incident edges, and a vertex and an incident edge must have different colors. Write \(\tot(G)\) for the least number of colors. Behzad and Vizing conjectured that \(\tot(G)\leq\Delta(G)+2\) for every simple graph.
+
+\begin{theorem}\label{main}
+Every finite simple graph embeddable in \(\RP\) with maximum degree at most six has a total eight-coloring.
+\end{theorem}
+\begin{corollary}\label{all}
+Every finite simple projective-planar graph satisfies \(\tot(G)\leq\Delta(G)+2\).
+\end{corollary}
+Theorem~\ref{main} gives the degree-six case. The results through degree five are due to Rosenfeld, Vijayaditya and Kostochka \cite{kost,sz}. Sanders and Zhao proved the degree-seven case on the projective plane \cite[Theorem 1.1]{sz}. Zhao proved the bound for maximum degree at least eight on surfaces of nonnegative Euler characteristic \cite{zhao}.
+
+For degree six an earlier construction gives eight colors on the projective plane and torus if \(G\) is four-colorable or contains \(K_6\) \cite{surface}. Zhu proved the eight-color bound for maximal planar graphs of maximum degree at most six \cite{zhu}. The four-colorable theorem has since been proved without an embedding hypothesis \cite{four}. On the projective plane Albertson and Hutchinson's theorem \cite{ah} leaves exactly the five-chromatic, \(K_6\)-free case. A five-critical subgraph can require only one vertex deletion to become four-colorable, while the remainder of the host still contains another obstruction. Mohar's examples of five-critical projective graphs with arbitrarily large edge-width \cite{mohar} also explain why a bound on the size of a critical subgraph would need its own proof.
+
+We cut the host itself. After deleting some sites on a shortest one-sided curve we can color the remaining vertices with four colors. At a deleted site these four colors may all occur on its neighbors. Our construction then gives the site the color of a formerly protected edge and returns the edge to the four-color list problem. Even on three successive deleted sites this can create a dependency: the only remaining color at the far end of one released edge might be determined by an old edge at the preceding site. We arrange the old edge colors so that these choices can be made in either order at the ends of a path. We give the list argument in Sections~\ref{white} and~\ref{inputs}, and use the geometry of the cut to settle every dependency in Sections~\ref{sources} and~\ref{projective}.
+
+\section{Four protected matchings}\label{mark}
+Use two disjoint palettes of four colors, called protected and inner. A \emph{marked decomposition} consists of four pairwise edge-disjoint matchings, one per protected color, and the spanning graph \(Q\) of all remaining edges. It satisfies \(\Delta(Q)\leq3\). Every vertex of \(Q\)-degree three receives a protected point color absent from its incident matchings. Vertices marked with the same color are independent in the host. Other vertices initially have no mark.
+
+\begin{proposition}\label{markprop}
+Every finite simple graph of maximum degree at most six on the projective plane or torus has a marked decomposition.
+\end{proposition}
+\begin{proof}
+We give the changes needed in the proof of \cite[Sections 2--4]{surface}. This also specifies exactly which statements of the earlier construction we use. In a proper partial six-edge-coloring first maximize the number of colored edges, then the sizes of the six color classes in order. Assign distinct missing colors at each vertex to its blank incidences. The two colors assigned to a blank give an alternating path between its ends. The path and blank make an odd cycle, its \emph{rim}. Distinct rims are edge-disjoint, and rims sharing a palette color are vertex-disjoint. Their blank positions and the two orders of alternating colors can be chosen independently \cite[Lemma 2.1]{planar}. Minimize the number of triangular rims subject to the preceding maxima.
+
+Two vertex-disjoint connected nonplanar subgraphs cannot lie on either surface. Indeed, cap the boundary circles of their disjoint regular neighborhoods. The sum of the Euler genera after capping is at most the Euler genus of the ambient surface, by additivity of Euler characteristic on gluing circles. A nonplanar graph requires Euler genus at least one, or at least two if the neighborhood is orientable.
+
+First consider the preparation for a Kempe exchange on colors \(p,h\). For a long rim carrying just one of them choose a site such that the chord between its cyclic neighbors has neither active color. A missing chord does this permanently. If every such chord is present, the rim supports a nonplanar graph. For length five it supports \(K_5\). For length \(2k+1\ge7\), write the distance-two cycle in the order \(w_j=v_{2j}\), subscripts cyclic. The six branches \(w_0,w_1,w_2,w_k,w_{k+1},w_{k+2}\), their intervening arcs, and the three edges \(w_iw_{i+k}\), \(0\le i\le2\), form a subdivision of \(K_{3,3}\). Hence at most one exceptional rim carries \(p\), and at most one carries \(h\). Choose their sites independently and uniformly. Conditional on the other rotations the exterior chords carrying the other active color form a matching, and those carrying the rim's active color are absent. At most \(k\) of the \(2k+1\) choices fail. The sum of the failure probabilities is strictly less than one. This is the clean choice required by \cite[Proposition 3.2]{surface}: switching the escaping two-color path at a protected triangle eliminates it without creating a triangular blank on any prepared rim. Every remaining triangle therefore uses only the two unprotected colors.
+
+A rim carrying one protected color is a single and can place its mark at any site. A double places its two marks at consecutive sites in either order. In an inclusion-minimal incompatible family, the pin matching and Boolean extension of \cite[Theorems 5.3, 6.3 and Lemma 7.1]{planar} give a subcubic conflict graph \(J\) with one part per single and one vertex per site. An independent transversal gives compatible marks. These statements use the length bound just proved and the local link and rotation properties, as specified in \cite[Section 4]{surface}.
+
+For a union of \(r\) parts write \(N\) for its number of sites and \(e\) for the number of induced edges. Recall the density count in \cite[Section 4]{surface}. A pentagon touching a double contributes at most eleven incidences, which we round up to twelve. On another pentagon each of the three directions contributes at most four, plus one if all five sites have a conflict in that direction. Five such incidences are either contacts with one rim or genuine links to an equal-palette rim. On a target of odd length \(n\ge7\), groups of five in one direction are disjoint, so it receives at most \(3\lfloor n/5\rfloor\le3n-18\). There are at most twelve directed five-link systems with pentagonal targets: each pair of pentagons with its spokes forms a Petersen graph, and for each of the six choices of unprotected rim color and link color, distinct systems are vertex-disjoint. A Petersen graph is nonplanar.
+
+Here five \emph{contacts} may also have a pentagonal target. The rims then use two edge-disjoint pentagons on the same five vertices and support a \(K_5\). Their disjoint palettes use different unprotected colors. If two such pairs meet at a vertex, the unique rim there carrying each unprotected color determines the whole pair. Distinct pairs would give vertex-disjoint nonplanar subgraphs. This adds at most two directed exceptions. If there are \(s\) pentagons and \(\ell\) longer parts with \(L\) sites, then \(N=5s+L\), \(r=s+\ell\), and
+\[
+  2e\le12s+(3L-18\ell)+14+3L=6N-18r+14.
+\]
+Thus \(3N-e\ge9r-7>9(r-1)\) for every nonempty union. The strict subcubic independent-transversal criterion \cite[Section 4]{surface} supplies the transversal. Rotate the rims to implement the marks, keep the four protected edge classes, and retain the marks at residual degree three. The degree and absence assertions follow from the reservation count in \cite[Proposition 2.2]{planar}, before its use of a vertex coloring.
+\end{proof}
+
+\section{Cutting the projective plane}\label{topology}
+A noose is a simple closed curve meeting the drawing only at vertices. Its width is the number of sites it meets. Represent an embedding by a finite graph drawn in the surface. An essential noose exists. Extend the drawing to a cellular decomposition by adding vertices and arcs inside its complementary regions, leaving the interiors of the original edges undivided. Its one-skeleton carries the first homology of the surface. A simple cycle of nonzero mod-two class in it can be followed by close parallel arcs, meeting the original drawing only at original vertices. A curve disjoint from the graph is allowed and has width zero.
+
+\begin{lemma}\label{cut}
+Let \(C\) be an essential noose of least width \(w\) in \(\RP\). If \(I\) is an independent set of its sites and \(X=V(C)\setminus I\), then \(G-X\) has a four-coloring with all sites of \(I\) alike. For \(w\ge4\) the only possible edges between sites join consecutive ones. For \(w\ge5\) all neighbors on \(C\) of any point off \(C\) lie in an interval of two cycle edges.
+\end{lemma}
+\begin{proof}
+Cut along \(C\) to obtain a disk with two copies of each site on its boundary. Delete both copies of \(X\), join the copies of \(I\) to a new vertex through the complementary disk on the sphere, and contract the added star. Independence excludes loops from original edges. Suppress parallel edges and use the Four Color Theorem \cite{4ct}. The merged color restores both copies of each retained site. For \(I=\varnothing\) use the planar graph directly.
+
+For the remaining assertions draw auxiliary edges along consecutive arcs of the noose, even if parallel to original edges. Every closed walk of nonzero mod-two class in this augmented graph has length at least \(w\). Indeed it contains a simple essential cycle, allowing a loop or parallel pair, and a close parallel arc along each of its edges gives a noose through at most the cycle's vertices. An auxiliary chord shorter than both boundary arcs, or an original edge joining nonconsecutive sites, would yield two shorter closed walks whose classes sum to \([C]\ne0\). More generally the augmented cycle is isometric. For a vertex off the cycle with at least two neighbors on it, sum the closed walks formed by each cyclic gap between successive neighbors and the two incident spokes. The sum is \(C\) over \(\mathbb F_2\). Some gap therefore has length at least \(w-2\). Its complementary interval contains all the neighbors.
+\end{proof}
+
+For even \(w\ge4\) delete alternating sites. At \(w=4\) there are just two deleted sites, so their common-neighbor bound is immediate. For odd \(w\ge5\) delete two consecutive sites \(r,s\) and then alternate. Write \(X\) for the deleted sites in cyclic order. In both cases \(I\) is independent. Each site outside \(X\) sees at most two of \(X\), and any two that it sees are consecutive in their cyclic order on \(X\). For off-cycle points this follows from the interval assertion. At a retained site use the chord assertion. Among the points of \(X\) only the possible edge \(rs\) at odd width can occur. We treat the widths through four separately in Section~\ref{short}.
+
+\section{Preparing edge lists at the ends of paths}\label{white}
+Hereafter \(P\) denotes the four inner colors, and an \emph{old} edge is an edge of \(Q\) before any release. An already inner-colored vertex \(v\) forbids its singleton \(F(v)\) on incident residual edges. At all other vertices \(F(v)=\varnothing\). We have
+\begin{equation}\label{load}
+                 d_Q(v)+|F(v)|\le3 .
+\end{equation}
+The original singleton labels at adjacent vertices are different. Suppose \(R\) is the set of sites still requiring a protected point color. Each root \(x\in R\) is unmarked, forbids no inner color, and has \(d_Q(x)\le2\). There may be one old edge of \(Q\) inside \(R\). Every nonroot has at most two old root neighbors.
+
+Pad each root to old degree two with private paths of length two. At every nonroot with exactly one old root neighbor pad its degree to \(3-|F(v)|\) with private leaves. All new vertices have empty restrictions. The old edges with an end in \(R\) form an \emph{incidence graph} \(B\) whose nonisolated components are paths with both ends outside \(R\), or cycles. Call a path or cycle \emph{signed} if it contains the old root-root edge. Put \(H=Q-R\), whose edges we call white until assigned their colors. At a path end, the colors still available after coloring \(H\) will be a pair. If both ends of a one-root path had the same pair \(\{a,b\}\), an input \(a\) at the root would force both old edges to be \(b\). The following lemma prepares all pairs simultaneously. A bar denotes complement in \(P\).
+
+\begin{lemma}\label{whitelemma}
+The edges of \(H\) can be properly colored from \(P\), avoiding \(F\), so that the available pairs at the ends of each ordinary path of \(B\) differ, and the pairs at the ends of the signed path, if present, are not complementary.
+\end{lemma}
+\begin{proof}
+Give \(P\) numerical values \(0,1,3,7\), so that the six sums of distinct pairs are different. For every end \(v\) of a path define
+\[
+     T_v=\sum_{h\in F(v)}h+\sum_{e\in E(H):\,e\ni v}x_e .
+\]
+There are exactly two terms counting colors and incident edges together. At ordinary path ends \(y,z\) impose \(T_y-T_z\ne0\). At signed ends impose \(T_y+T_z-\sum_{h\in P}h\ne0\). Once each star is properly colored from the lists \(L_{uv}=P\setminus(F(u)\cup F(v))\), these are precisely the required pair conditions.
+
+Take the product of the indicated affine forms and all pairwise differences of edge variables at each star of \(H\). For the number \(m(v)\) of old root neighbors put \(p(v)=1\) if \(m(v)=1\), zero otherwise. An edge \(uv\) has at most
+\begin{equation}\label{budget}
+     b_{uv}=\dH(u)+\dH(v)-2+p(u)+p(v)\ \le\ |L_{uv}|
+\end{equation}
+incident linear factors. The inequality follows from \eqref{load} and \(p\le m\). We count factors with multiplicity, counting a single form just once when the same variable enters it twice. A top-degree monomial with nonzero coefficient and exponent below the corresponding list size at every variable suffices by the Combinatorial Nullstellensatz \cite{alon}.
+
+Here is a multigraph representing the homogeneous parts. Keep an ordinary vertex for a site with \(m=0\). Identify the two ends of each path of \(B\) to make a joint, with the one or two white ports from each end forming groups \(A,D\). At a site with \(m=2\) there is at most one white port. Edges of the multigraph are the white variables. The ordinary local polynomial is a Vandermonde in its ports. At a joint it is
+\[
+        \Delta(A)\Delta(D)\left(\sum_{i\in A}x_i
+                     \mathbin{\pm}\sum_{i\in D}x_i\right),
+\]
+where the sign is positive only at the signed joint and \(\Delta\) is the product of pairwise differences in a fixed order.
+
+Connect variables if they occur in the same nonconstant linear factor. A variable with list size exceeding its number of incident factors gives a bounded leading monomial on its entire connected component: prioritize it highest and other variables in order of increasing distance to it, breaking ties strictly. Each other variable loses a factor to one closer to the first. The leading term of the product is the product of its leading terms. This handles a surviving edge at \(m=2\), and every ordinary vertex of white degree one, by strictness in \eqref{budget}. A white loop joins the two original ends of the same path. Its variable was counted twice among the two endpoint charges \(p\) in \eqref{budget}, but enters at most one sum factor. The other variables of the joint are connected to it by the within-group comparisons. If both groups consist of this loop alone and the sign is negative, the affine factor is the difference of the two point labels. They are distinct since the white edge joins them. The edge can take either of its two allowed colors. The positive-sign loop gives an affine condition with at most one forbidden value. These observations also handle cancellations in a joint with a loop.
+
+It remains to consider a connected loopless component in which every edge is tight. Its multigraph has minimum degree two. Factors at a vertex connect all its ports. Take a cycle, allowing a digon, and give its variables equal highest priority. Order exterior variables by distance in the factor graph to this set, with ties broken strictly. The leading part restricts every factor meeting the core to its core terms. Each exterior variable again loses at least one factor. Single core terms merely contribute a fixed monomial, using the same number of units from the incident-factor budgets.
+
+For the two ports \(x,y\) on the cycle at an ordinary site the nonmonomial part is \(x-y\), up to scalar. At an opposite-group passage it is \(x-y\) or \(x+y\) according to the sign. At a same-group passage it is \((x-y)(x+y)=x^2-y^2\), up to scalar. Orient the cycle and select the term on the forward edge in each factor \(x^k\pm y^k\). Every variable misses the contribution at one end. A second selection can have these exponents only by reversing all choices, with the same \(k\) everywhere: at any changed variable its two shifts must agree. Thus mixed powers always succeed.
+
+For equal powers assign a bit to each port, equal to one on one of the two groups of the signed joint, and zero elsewhere. Give each edge the weight \(1\) plus the bits on its ports, modulo two. The ratio of the two term signs on a cycle is \((-1)\) to the sum of its weights. Indeed each difference changes sign, with a correction at an opposite-group passage of the signed joint. An even-weight cycle therefore gives a bounded nonzero coefficient. A theta, three internally disjoint paths between the same endpoints, contains such a cycle by equality of the weights of two paths. If neither test succeeds, each block is a bridge or a cycle of odd weight: a two-connected multigraph other than a single cycle contains a theta, by adding a chord or an ear to a cycle.
+
+If there is more than one block, take an end block. Minimum degree two makes it a cycle, attached at a single vertex \(v\). Its other vertices have degree two and power one. A power two at \(v\) already succeeds. Otherwise add one exterior edge \(z\) at \(v\) to the core. Its other end is off the cycle and contributes only a fixed monomial in \(z\). At an ordinary \(v\) extract the coefficient of \(z\) from the three-port Vandermonde. It is, up to sign, \(x^2-y^2\), giving mixed powers and leaving one of the two local factors incident with \(z\) unused in its exponent. At a joint with \(x,y\) opposite, take \(z\) in the group of \(x\), switching the group names if necessary. The nonmonomial part at \(v\) is
+\[
+                 (x-z)(x+z\pm y).
+\]
+Its coefficient of \(z\) is \(\mp y\). A fourth port gives only fixed monomial factors on the core. Orient the remaining path of cycle comparisons so that multiplication by \(y\) produces exponent one on every cycle variable. This selection is unique by propagation from the ends of the path and is below every incident-factor budget. With the fixed monomials restored this proves the assertion for an end block, including a digon.
+
+The remaining multigraph component is itself a cycle of degree-two vertices. Each edge has a list of at least two. Each link constraint at two neighboring variables forbids at most one partner for either choice. A list of size at least three permits greedy coloring toward that edge. For two-element lists, an imperfect forbidden matching also suffices: start with a choice having no forbidden partner across that link and work the other way round. Suppose all these matchings are perfect. Every edge has two distinct endpoint labels, the two omitted colors of its list. At an ordinary site the two edge colors must differ and the lists agree. At an unsigned joint with labels \(f,g\), equality of the two sums requires \(\{f,x\}=\{g,y\}\). If \(f\ne g\) this forbids at most the one choice \(x=g,y=f\). Thus a perfect matching here requires equal labels and equal lists and imposes inequality. At a signed joint complementary pairs require distinct labels \(f,g\). A perfect matching is possible only for both lists \(P\setminus\{f,g\}\), where the allowed relation is equality. Consequently every edge has the same two-element list. The two omitted labels switch across each white edge and across the signed joint alone among sites. For a cycle of length \(l\) containing \(s\in\{0,1\}\) signed joints this makes \(l+s\) even. Its two edge colors must switch at \(l-s\) sites, an even number, so the cycle can be colored. All components now satisfy their affine conditions.
+\end{proof}
+
+\section{Passing colors along the old incidences}\label{inputs}
+A root will receive an inner color \(h\) on an edge released from a protected matching. Call \(h\) its \emph{input}. The two old edges at the root must have distinct colors different from \(h\). An option for a root consists of the permissible protected point color and the unique edge in its matching at that root, if present. Its other endpoint is the \emph{center}. We use only exterior centers. If the color is missing we allow a private fictitious release with arbitrary input, discarded at the end.
+
+Fix the white coloring of Lemma~\ref{whitelemma}. Each nonroot with \(m\) incident root edges has at least \(m+1\) available colors by \eqref{load}. Choose a triple of them where \(m=2\). At a path end \(m=1\) retain its pair. A center adjacent in the host to at most two roots cannot have \(m=2\), since its release edge is distinct from every old edge. A center with \(m=0\) supplies any available input independently. A center with \(m=1\) has an old edge from a donor root and can offer the other member of its pair as soon as the donor fixes its end edge. It belongs to a unique possible recipient root.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.13cm,y=1cm,inner sep=2pt]
+\draw (0,0)--(6,0);
+\foreach \x in {1,3,5}{\fill (\x,0) circle (2.6pt);}
+\foreach \x in {0,2,4,6}{\draw[fill=white] (\x,0) circle (2.6pt);}
+\foreach \x/\h in {1/h,3/k,5/j}{\draw[->] (\x,.66)--(\x,.11); \node[above] at (\x,.63) {\(\h\)};}
+\node[below] at (0,-.08){\(A\)}; \node[below] at (2,-.08){\(L_1\)};
+\node[below] at (4,-.08){\(L_2\)}; \node[below] at (6,-.08){\(D\)};
+\end{tikzpicture}
+\caption{An ordinary incidence path. The filled sites are roots. Fixing the two end edges leaves their unused colors available to other roots. The triples \(L_i\) allow the interior to be filled after all the inputs have arrived.}
+\label{pathfig}
+\end{figure}
+
+\begin{lemma}\label{path}
+For a path of \(B\), the endpoint roots can fix their end edges and issue their offers as soon as they receive their inputs, in either order. Every subsequent assignment of the remaining inputs admits a proper completion. A cycle of \(B\) can be completed for every assignment of inputs.
+\end{lemma}
+\begin{proof}
+On a one-root path its two lists \(A,D\) are different pairs. For input \(h\), choose distinct colors in \(A\setminus\{h\}\) and \(D\setminus\{h\}\). They cannot both reduce to the same singleton.
+
+On a longer path, let \(A,D\) be its end pairs and set \(\sigma(U)=U\) if the path is ordinary, \(\sigma(U)=\comp U\) otherwise. The first end, with input \(h\), chooses \(a\in A\setminus\{h\}\) so that \(S=\{h,a\}\ne\sigma(D)\). If \(h\in A\) this is automatic since \(A\ne\sigma(D)\). Otherwise at most one of its two choices is excluded. The opposite end, with input \(j\), chooses \(d\in D\setminus\{j\}\) so \(T=\{j,d\}\ne\sigma(S)\). This is possible since \(D\ne\sigma(S)\). The unchosen member of each end pair can immediately be offered. For later use, the rule at a designated end with pair \(A\) has exactly the same possible input--offer pairs as a one-root path with other pair \(D'\ne A\): for a proposed old color \(a\ne h\) both rules require \(D'\ne\{h,a\}\). Here \(D'\) is the relevant comparison pair at the opposite end.
+
+For clarity, propagate the attainable colors from the first root. Its outgoing edge initially has domain \(\comp S\). Suppose the current outgoing domain is \(\comp U\) or has size at least three, with \(U=S\) initially. At a three-list external site \(L\), intersect the incoming domain with \(L\) and require a different outgoing color in \(L\). If the intersection has at least two elements, the result is all of \(L\). Otherwise the old domain is \(\comp U\), the list \(L\) contains \(U\), and the result is \(U\). Passing a root with input \(k\) deletes \(k\) and again requires a different outgoing color outside \(k\). A domain of at least three gives \(P\setminus\{k\}\). A domain \(U\) gives either \(P\setminus\{k\}\) or \(\comp U\). Thus an ordinary external-site/root step preserves the stated outgoing-domain invariant.
+
+At the direct edge between two roots there is no intervening external site. Passing the next root directly changes the invariant from \(U\) to \(\comp U\): the domain \(\comp U\) gives either three choices or \(U\), and a domain of size at least three gives three. If the last step to the terminal root comes from an external site, its incoming domain is therefore a triple or \(\sigma(S)\). It contains a choice outside \(T\). If the last step is itself the direct edge, the incoming domain is a triple or \(\comp S\), which contains a choice outside \(T\) for the same reason. This proves the completion, including a path having just the direct edge between the two endpoint roots.
+
+In an incidence cycle the list of each old edge after removing the root inputs has size at least two. A cycle with lists of size at least two can fail only if it is odd and all its lists equal the same pair. To see this, use a larger list last or start with a color missing at the adjacent list and go round the other way. An ordinary cycle of \(B\) is even. On a signed cycle suppose that all lists equal one pair. At every external triple on the route around the cycle that avoids the direct edge, the two neighboring inputs would both have to equal the third hue. Hence the inputs at the ends of the direct edge agree, leaving it at least three choices. This excludes the obstruction.
+\end{proof}
+
+\section{Selecting released edges}\label{sources}
+The point color selected at a root must be permissible at its already colored neighbors. Throughout this section each possible center sees at most two roots in the host. Hence at most two options can use any neutral center, one with no old root incidence. For a dependent center draw an arc from the donor of its old edge to the recipient of its retained edge. Parallel arcs distinguish different centers. The donor supplies the input once it receives its own. The undirected support of these arcs is contained in the graph on roots that share a neighbor.
+
+\Needspace{7\baselineskip}
+\begin{proposition}\label{ind}
+Let \(G\) have a marked decomposition and maximum degree at most six. Let \(X\) be independent. Suppose every vertex outside \(X\) sees at most two of \(X\), and joining two members of \(X\) with a common neighbor gives a graph of maximum degree at most two. Suppose the vertices outside \(X\), together with the marked sites in \(X\), already have a proper point coloring extending the cubic marks. Every protected point color used is absent from its retained incident edges. Then this point coloring extends to a total eight-coloring. In particular the conclusion holds if \(G-X\) is four-colorable.
+\end{proposition}
+\begin{proof}
+For the last assertion, restrict a four-coloring of \(G-X\) to its unmarked vertices and use the inner palette there. For the stated extension, start with the given proper partial point coloring. Remove already marked sites of \(X\) from consideration and settle sites able to use an inner hue. At every other site the four distinct inner neighbor colors leave at most two protected-colored neighbors, so at least two protected hues are permissible. Use a permissible missing hue immediately if there is one. Independence ensures these decisions do not affect other sites of \(X\). Each remaining root has at least two distinct real options, and all possible point assignments at different roots are mutually compatible. Prepare the white coloring as above.
+
+Form the digraph of dependent options. If a source strongly connected component \(U\) can obtain a neutral seed, its roots are reachable from this seed. More generally, from one seeded vertex or a seeded pair in every source, grow directed forests to all the other roots. Choose the arc by which each nonseed is reached. Each dependent center has only its one possible recipient, and no such center is neutral. Thus the chosen centers are distinct if the neutral seeds use distinct centers. Process roots in forest order, issuing their offers by Lemma~\ref{path}. Then fill the old path and cycle interiors.
+
+We prove that seeds exist. A circular source whose internal undirected support is a full cycle of the common-neighbor graph fills that entire connected component. Any neutral center it can use is private to that component. Use one if available. For other sources with at least two neutral incidences, any \(k\) of them have at least \(2k\) incidences at at least \(k\) different centers, so Hall's theorem supplies distinct seeds. We treat sources with fewer neutral incidences below.
+
+\emph{A source supported on a path.}
+If it contains \(t\) roots and at most one neutral incidence, it has at least \(2t-1\) internal arcs, since it has no incoming arc. A singleton has only neutral options and cannot occur here. Strong connectivity forces each of the \(t-1\) gaps to have an arc in each direction. Some gap has two parallel arcs in one direction and at least one in reverse. Use one arc each way and seed the two roots together.
+
+In detail, the parallel arcs exhaust both old incidences at their donor. Their two old ends are terminals with \(m=1\), so this donor forms a one-root incidence path. The reverse donor therefore cannot be the opposite end of a longer incidence path shared with the first donor. If its other incidence runs into a longer path, Lemma~\ref{path} still gives its single-end rule with a comparison pair different from its designated outgoing pair, even when a prior seed has fixed the far end. We may handle different seeded pairs successively.
+
+Here is the mutual choice. At a donor with designated outgoing pair \(A\) and other or comparison pair \(D\ne A\), an input \(h\in A\) can be transmitted as the offer \(h\). For \(h\notin A\), either offer in \(A\) is possible except that when \(D=\{h,a\}\) with \(a\in A\), only the offer \(a\) is possible. In fact the old color on \(A\) must differ from \(h\) and must leave a legal color at the other incidence, equivalently \(\{h,\text{old color}\}\ne D\). There is at most one input outside \(A\) that forces a singleton offer. If the designated pairs at the two donors meet, transmit a common hue both ways. If they are disjoint, each directional relation allows at least three of the four combinations of the two offers. The two relations have a compatible combination. All other offers at these roots are now issued and the forest construction applies.
+
+\emph{A circular source with no neutral incidence.}
+There are at least two incoming option arcs per root and at most two outgoing, since each outgoing uses a separate old incidence. All counts are equal to two. Every old end is an \(m=1\) terminal, as it also serves a distinct recipient. Thus all these roots are one-root incidence paths, each with different outgoing pairs \(A_i,D_i\). If a gap has arcs both ways the preceding mutual-choice argument seeds it. Otherwise strong connectivity makes all gaps point in the same circular direction. Each root has two parallel arcs to its successor.
+
+Put \(U_i=A_i\cup D_i\), of size at least three. An input in \(U_i\) can be passed unchanged on a suitable arc. For \(h\notin U_i\) any desired member of \(U_i\) can be offered: choose a pair containing it and put the other member on that old edge. The second old edge then has a choice distinct from this color and \(h\). If all \(U_i\) share a color, transmit it constantly. Otherwise omit the full sets for the moment and group the remaining cyclic sequence into maximal runs of equal excluded hue. On entering a run with its excluded hue, transmit the excluded hue of the next run, which is different. Pass this hue unchanged up to the first site of the next run. Sites with full set pass their input unchanged. The assignment closes around the cycle.
+
+All roots receive different colors on the two old edges and their release. Restoring the protected matchings except for the chosen releases gives a proper total coloring. The point colors were chosen properly in the host, and each protected point color is absent from the retained edges at that vertex. Padding can be discarded.
+\end{proof}
+
+\section{The one adjacent pair}\label{projective}
+We now prove Theorem~\ref{main} for widths at least five. At even width Proposition~\ref{ind} applies directly by Lemma~\ref{cut}. At odd width it also applies if a consecutive pair has no real edge, using that pair as the gap. Assume henceforth that the odd boundary cycle consists of real edges.
+
+If a site on the cycle is marked, put it in the adjacent exceptional pair and give it its mark. The remaining exceptional set is independent. The site just settled has at most one neighbor in that set, so introducing it as an exterior vertex adds no common-neighbor link. All previously assigned points form a proper partial coloring, and their protected colors are absent at their incident retained edges. The precolored form of Proposition~\ref{ind} therefore applies. The same reasoning works whenever one of the adjacent pair can be settled with an inner hue or a permissible missing protected hue. For an inner assignment use the given coloring off the pair, excluding all already assigned inner colors at its neighbors. The other root then counts this neighbor as colored. In particular, if any boundary site has at least two marked neighbors off the cycle, put it in the pair: apart from its still uncolored partner it has at most three inner-colored neighbors. We may thus assume every boundary site is unmarked and has at most one originally marked neighbor.
+
+Fix the pair as specified below, color the complement of \(X\) using Lemma~\ref{cut}, and keep the original cubic marks. Ordinary exceptional sites other than \(r,s\) are mutually nonadjacent and nonadjacent to \(r,s\). Each has at least three protected point options relative to the marks, whether or not an inner point hue would also work. We may keep all these ordinary sites as roots and use private fictitious releases for missing colors. This avoids having to choose an order for returning soft ordinary sites. At \(r,s\) all permissible options except a retained internal edge are exterior or missing.
+
+\emph{An old edge on the cycle.}
+Take an old edge as \(rs\). Both endpoints have at least three permissible options. Fix any one at \(r\), and delete its protected hue at \(s\), leaving at least two. This enforces different point colors. Use the signed preparation and path lemma. It suffices to assign a neutral seed to every source of the dependent-option digraph. For a source \(U\) the number of neutral incidences is at least
+\[
+ \sum_{x\in U}\bigl(\text{number of allowed options at }x
+                -\text{number of external old incidences at }x\bigr).
+\]
+Every nonneutral option has a distinct old incidence from a donor in \(U\). The external old degree of \(r,s\) is at most one because of \(rs\). Each ordinary root contributes at least \(3-2=1\), \(s\) at least \(2-1=1\), and \(r\) at least \(1-1=0\). A singleton source has all its options neutral. Thus each source has at least two neutral incidences except possibly the source containing \(r\), which has at least one. Any \(k\) sources have at least \(2k-1\) incidences at at least \(k\) centers. Hall gives distinct seeds. Grow the forest and finish by Lemma~\ref{path}, including its signed component.
+
+\emph{Every cycle edge is retained.}
+Suppose some boundary site has no forbidden protected hue or its one forbidden hue is on an incident cycle edge. Put that site at \(s\), taking the edge of the forbidden hue as \(rs\) when necessary. Keep \(rs\). At \(s\) all three other point hues are permissible. At \(r\) at least two exterior or missing hues are permissible. Fix one of them at \(r\) and delete its hue at \(s\). The old incidence graph \(B\) now has no root-root edge, since \(rs\) is retained. The sole extra adjacency of the point coloring has been dealt with.
+
+There is one root with a singleton domain, and all other domains have size at least two. A path-supported source with no neutral incidence has at least \(2t-1\) internal arcs even if it contains that root. A path-supported source with exactly one neutral incidence and without the singleton has the same bound. Seed these by the parallel and reciprocal gap argument in Proposition~\ref{ind}. Among the remaining path sources at most one has just one neutral incidence, so Hall applies as above. A full circular source with a neutral uses its own center. A full circular source containing \(r\) without a neutral cannot occur. Indeed the geometric cyclic order on \(X\) contains at least three roots, including an ordinary one. Such a source fills that cyclic order. At the ordinary root at least one of the two real flanking cycle edges is permissible. Its center is a retained boundary site, whose only possible boundary neighbors are its cyclic neighbors, both incident by retained edges. This option is neutral. A circular source without the singleton also has the usual two-outgoing-pairs construction. The forest and path lemmas finish the coloring.
+
+It remains that every boundary site has a forbidden protected color different from both its incident cycle colors. Both flanking edges are then permissible everywhere. Write down the cyclic sequence of edge colors. Since the length is odd and consecutive colors differ, it cannot have period two. Choose \(rs\) such that its two flanking edges \(rb,sd\) have different colors. Release \(rb\) and \(sd\), assigning those colors to \(r,s\) respectively. The distinct centers \(b,d\in I\) are neutral by chordlessness. Prepare the incidence paths, and process these two neutral seeds first. For \(w\ge7\), each ordinary root loses at most one of its at least three options to the occupied centers \(b,d\): their neighbors on the cycle are precisely the cyclic neighbors, and no ordinary site is adjacent to both. Every surviving option already offered by a processed donor is now a private neutral resource for its recipient. The common-neighbor graph on the remaining roots is supported on a path. The selection proof of Proposition~\ref{ind} applies, including the endpoint rule when the far end of a path has already received its input. At \(w=5\) the one remaining root loses at most two options. Any surviving option is either neutral or already offered by one of the two seeds. Complete the old edges and restore the protected ones. This proves the theorem for \(w\ge5\).
+
+\section{Two exceptional vertices and short curves}\label{short}
+For a short curve there may be too few distinct flanking sites. We give an explicit bounded star calculation for this case. The lemma is also useful for toroidal graphs.
+
+\begin{lemma}\label{two}
+Suppose a graph of maximum degree at most six has a marked decomposition, and deleting at most two vertices leaves a four-colorable graph. It has a total eight-coloring.
+\end{lemma}
+\begin{proof}
+Independent exceptional vertices satisfy Proposition~\ref{ind}, including the case of just one root. Consider adjacent exceptional vertices \(x,y\). Give the other vertices their marks or inner colors. If one of \(x,y\) is marked or can use an inner or a permissible missing hue, settle it. The resulting partial point coloring meets the precolored hypothesis of Proposition~\ref{ind} for the one remaining site. Otherwise each sees four inner hues externally and at most one protected-colored external neighbor. At least three protected hues are permissible before enforcing their mutual inequality.
+
+If \(xy\) is old, or its protected color is impermissible at both ends, choose any permissible \(xb\). At \(y\) discard its hue and the hue of \(yb\), if present. A different hue on an edge to a distinct external center remains. These two releases form a matching. Otherwise take \(xy\) as a release at an end where its hue is permissible, say \(x\), and release \(yb\) in a different permissible hue at \(y\). This gives two consecutive releases. In either case the selected point colors are distinct and legitimate. It remains to assign inner colors to the old edges and the two releases.
+
+In the matching case use the two external centers. In the consecutive case use \(y,b\) as centers. Pad with old edges to new leaves until each center has inner load four counting all its incident edges and its original singleton label, if present. This is possible at \(y\) since it had old degree at most two and no label. Precolor all edges at the two centers, including both releases, and delete the centers. At each other vertex add the incident precolored hues to its forbidden set. The remaining graph \(T\) satisfies \(d_T(v)+|F_T(v)|\le3\). An ordinary old incidence subtracts one from the degree for each new prohibition. At a root the one released incidence is covered by its former degree bound two and empty label.
+
+We describe exactly the boundary information required of the star colors. An edge \(uv\) of \(T\) has at least \(d_T(u)+d_T(v)-2\) list colors, its degree in the line graph. A component with a strict load inequality at a nonisolated vertex colors greedily toward a surplus edge. A cycle component either has a larger or varying edge list and colors greedily, or has the same two colors everywhere. In the latter case its forbidden singleton colors must alternate around it, so its length is even. In a component with a cycle and more edges, take a shortest cycle and an exterior edge meeting it just once. The corresponding line-graph core is a cycle with a vertex joined to two consecutive vertices. It is two-connected, three-colorable and has maximum degree three. Greedy coloring toward it leaves lists of size at least its degrees. If all the lists in this core are equal, their common size is at least three. Otherwise precolor one end of a differing adjacent pair in a color absent at the other end, then color the connected remainder toward the resulting surplus. Thus only trees tight at every vertex need attention.
+
+In a tight tree with edges, failure implies a bipartition and a pair \(S\subset P\) such that every forbidden set on one side lies in \(S\), and on the other side in \(\comp S\). To prove this, separate the tree at an edge and propagate the attainable sets on parent edges, ignoring the parent endpoint. At a leaf the attainable set is the complement of its two forbidden hues. At a degree-two vertex with forbidden hue \(f\), an attainable pair \(D\) for its child yields exactly the pair \(\comp D\) only when \(f\in D\); otherwise at least three parent colors are attainable. A child set of size at least three also yields three choices. At a degree-three vertex with no forbidden hue, two child sets of size at least two allow every proposed parent color unless, after deleting that color, both child sets are the same singleton. Thus a resulting pair occurs precisely when both child sets equal the complementary pair. Both sides of the separated edge offer at least two colors. For failure their sets must be disjoint pairs. The preceding recursions now give the asserted alternating containment throughout the tree. In particular, two leaves on the same side with unequal forbidden pairs, or two on opposite sides with noncomplementary pairs, rule out failure.
+
+Choose two leaves in each such tree. Leaves in different trees give disjoint pairs of terminals. If \(t\) precolored edges meet a terminal that initially had \(f\in\{0,1\}\) forbidden hues, it can be a tight leaf only when \(t+f=2\). Star assignments must use different colors there and avoid its label. A previously free nonroot with \(t=1\) may be given an artificial singleton for the finite star test, different from its adjacent center's label if necessary. This strengthens the test and leaves the real leaf-pair requirements intact.
+
+Here are the enumeration and its domain, to specify the finite part of the proof. A center with label flag \(f_i\) has \(4-f_i\) edge ports after padding. In the matching case choose the unordered pair of flags, whether an old edge joins the centers, and one distinguished external port at each center for its released edge. Their root terminals are distinct. At most one port of each center reaches any given external terminal. Choose whether each distinguished root is also an old neighbor of the other center, and the number of remaining shared terminals. Up to permuting the indistinguishable ports these choices exhaust the geometries. In the consecutive case \(y\) has four ports, one for \(yb\), one distinguished external port for \(yx\), and two old external ports. The second center has \(3-f_b\) external ports. Choose whether it also meets \(x\) and the number of other shared terminals.
+
+For each geometry enumerate point labels up to a common permutation of \(P\), giving the external roots empty labels. Permit empty or singleton labels at a twice-incident nonroot. Enforce distinct point labels at adjacent inner-colored centers and their neighboring labeled terminals. Enumerate injections of the center ports into \(P\) agreeing on any common center edge, distinct at each shared terminal, and avoiding all endpoint labels. For each matching of the possible tight leaves covering all but at most one, enumerate both bipartition signs on each pair. At least one of the injections satisfies all the unequal or noncomplementary pair tests for each such signed matching. The executable enumeration gives the following exact counts.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Releases & Geometries & Canonical labelings & Signed matchings\\
+\hline
+Disjoint & 52 & 979 & 52,154\\
+Consecutive & 11 & 164 & 4,683\\
+\hline
+\end{tabular}
+\end{center}
+For reproducibility, the two short programs in the source archive enumerate permutations of at most four colors per star. For each leaf pair \(u,v\) they retain the assignments for which \(F_T(u)\ne F_T(v)\) or \(F_T(u)\ne P\setminus F_T(v)\), according to the specified side relation. They intersect the resulting sets of assignments over the matching and test that the intersection is nonempty. Any matching actually required by the trees extends to a tested one. Thus some proper star assignment breaks the obstruction in every tight tree. Fill the remaining components independently.
+\end{proof}
+
+At width zero \(G\) lies in a disk. At widths one through three keep one site in Lemma~\ref{cut}, leaving at most two deletions. At width four keep two opposite sites, which are independent by that lemma. Proposition~\ref{markprop} and Lemma~\ref{two} give eight colors in all these cases. This completes the proof of Theorem~\ref{main}.
+
+\section{Consequences on the torus}\label{torus}
+Proposition~\ref{markprop} and Lemma~\ref{two} give eight colors whenever deletion of at most two vertices makes a toroidal graph of maximum degree at most six four-colorable. Two other classes on the torus can be dealt with directly.
+
+\begin{proposition}\label{toroidal}
+A finite simple toroidal graph of maximum degree at most six has a total eight-coloring if its chromatic number is at least six, or if it is a subgraph of a simple six-regular toroidal graph.
+\end{proposition}
+\begin{proof}
+Thomassen's classification \cite{thom} gives four possible obstructions to vertex five-colorability on the torus: \(K_6\), the join \(K_3+C_5\), the join of \(K_2\) and the seven-vertex Haj\'os graph, and \(C_{11}^3\). The two joins have vertices of degrees seven and eight, respectively. The six-clique extension is \cite[Lemma 5.1]{surface}. The third power of the eleven-cycle is six-regular, hence a component of any host in this degree range. Every other component is planar, since this one is nonplanar. Its eight-coloring follows also from the next argument. The bound is sharp here: with seven colors every color would match the complement of its vertex class, so each vertex class would have odd size. Its independence number is two, since three cyclic gaps of at least four cannot fit on eleven sites. Seven singleton classes cannot cover eleven vertices.
+
+For a connected six-regular simple toroidal graph, \(m=3n\) rules out the sphere. Capping a regular neighborhood gives a cellular torus embedding with \(2n\) faces. Each face has length at least three by simplicity and minimum degree six, so every face is triangular. By the classification of Altshuler and its coloring refinement \cite{sankar}, a simple six-regular toroidal triangulation without a Hamiltonian normal circuit is four-colorable. With such a circuit it has a presentation \(T(1,n,t)\) with steps \(\pm1,\pm t,\pm(t+1)\) modulo \(n\). Normalize \(t\) by reflection. In the simple range the cases outside four-colorability are the third powers of cycles and the sixteen sporadic parameter pairs in \cite[Theorem 4.1 and Section 4]{sankar}, up to isomorphism. In particular the families \(n=2t+3,3t+1,3t+2\) become steps \(\pm1,\pm2,\pm3\) on multiplying by \(2,3,3\), respectively. The endpoint \(n=2t+2\) duplicates a step and is excluded by simplicity.
+
+Use \cite{surface} in the four-colorable case and Zorzi et al.\ \cite{zorzi} for third powers of cycles. For the smallest simple power \(K_7\), use vertex colors \(2i\) and edge colors \(i+j\) modulo seven. For the sixteen sporadic presentations, the source archive gives an eight-color assignment to every vertex and edge. Its checker reconstructs the signed-step graph and tests every required inequality. Restriction gives the result for all subgraphs.
+\end{proof}
+A nonseparating cut on the torus has two boundary components. The disk identification of Lemma~\ref{cut} therefore does not directly give the point coloring used in Section~\ref{projective}. The case left here includes nonregular five-chromatic toroidal graphs outside the preceding sufficient conditions.
+
+\section*{Verification}
+The finite star enumeration in Section~\ref{short} is part of the proof. Additional checks test the path and polynomial arguments independently. They include closure under the four-color transitions at ordinary sites and the direct root-root edge, exact integer coefficients on signed cycle cores and on end blocks, and the reciprocal and circular source choices. Thirty-two marked inputs on projective triangulations of orders 16 through 223 reconstruct the full coloring in stages. The white edges are assigned before selecting inputs, end offers are issued in forest order, and the remaining old edges are recovered by a path computation. The final test checks every pair of conflicting elements of the original total graph. The inputs include both signed paths and signed cycles. These computations supplement the all-order proofs.
+
+Lean 4 verifies a graph-level readout for a four-colorable unmarked subgraph and the strict transversal count, in addition to the results included with the earlier construction. Four additional kernel-checked theorems in \texttt{Palette.lean} cover complementation, endpoint choice, a one-root path, and reciprocal offers. The surface cut, the general white-list lemma, the forest selection and their composition into Theorem~\ref{main} are proved in the text. The versioned source and reproduction instructions accompany the paper at \href{https://doi.org/10.5281/zenodo.24846368}{\texttt{doi:10.5281/zenodo.24846368}}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng authored the planar and surface constructions used here. Their research brief singled out five-chromatic projective-planar hosts and asked whether the four-color construction could survive local precoloring at the remaining vertices. Qian Peng handles correspondence. OpenAI Codex developed the shortest-curve reduction, the signed list and path arguments, and the release selection proof. It searched the literature, implemented and ran the computational checks, and drafted and revised the manuscript.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{ah} M.~O. Albertson and J.~P. Hutchinson, The three excluded cases of Dirac's map-color theorem, \emph{Ann. New York Acad. Sci.} \textbf{319} (1979), 7--17. \href{https://doi.org/10.1111/j.1749-6632.1979.tb32768.x}{doi:10.1111/j.1749-6632.1979.tb32768.x}.
+\bibitem{alon} N.~Alon, Combinatorial Nullstellensatz, \emph{Combin. Probab. Comput.} \textbf{8} (1999), 7--29. \href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
+\bibitem{kost} A.~V. Kostochka, The total chromatic number of any multigraph with maximum degree five is at most seven, \emph{Discrete Math.} \textbf{162} (1996), 199--214. \href{https://doi.org/10.1016/0012-365X(95)00286-6}{doi:10.1016/0012-365X(95)00286-6}.
+\bibitem{mohar} B.~Mohar, Quadrangulations and 5-critical graphs on the projective plane, in \emph{Topics in Discrete Mathematics}, Algorithms and Combinatorics \textbf{26}, Springer (2006), 565--580. \href{https://doi.org/10.1007/3-540-33700-8_27}{doi:10.1007/3-540-33700-8\_27}.
+\bibitem{4ct} N.~Robertson, D.~Sanders, P.~Seymour and R.~Thomas, The four-colour theorem, \emph{J. Combin. Theory Ser. B} \textbf{70} (1997), 2--44. \href{https://doi.org/10.1006/jctb.1997.1750}{doi:10.1006/jctb.1997.1750}.
+\bibitem{sz} D.~P. Sanders and Y.~Zhao, On total 9-coloring planar graphs of maximum degree seven, \emph{J. Graph Theory} \textbf{31} (1999), 67--73.
+\bibitem{sankar} B.~Sankarnarayanan, Note on 4-coloring 6-regular triangulations on the torus, \emph{Ann. Comb.} \textbf{26} (2022), 559--569. \href{https://doi.org/10.1007/s00026-022-00573-8}{doi:10.1007/s00026-022-00573-8}.
+\bibitem{thom} C.~Thomassen, Five-coloring graphs on the torus, \emph{J. Combin. Theory Ser. B} \textbf{62} (1994), 11--33. \href{https://doi.org/10.1006/jctb.1994.1052}{doi:10.1006/jctb.1994.1052}.
+\bibitem{planar} P.~Wu and Q.~Peng, \emph{Total eight-coloring of planar graphs of maximum degree at most six}, v1.0.3, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24836232}{doi:10.5281/zenodo.24836232}.
+\bibitem{surface} P.~Wu and Q.~Peng, \emph{Total eight-colorings of four-colorable graphs on the projective plane and the torus}, v1.0.0, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24837190}{doi:10.5281/zenodo.24837190}.
+\bibitem{four} P.~Wu and Q.~Peng, \emph{Total eight-coloring of four-colorable graphs of maximum degree at most six}, v1.0.0, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24837866}{doi:10.5281/zenodo.24837866}.
+\bibitem{zhao} Y.~Zhao, On the total coloring of graphs embeddable in surfaces, \emph{J. London Math. Soc.} \textbf{60} (1999), 333--343. \href{https://doi.org/10.1112/S0024610799007668}{doi:10.1112/S0024610799007668}.
+\bibitem{zhu} E.~Zhu, Total eight-colorings of maximal planar graphs of maximum degree six (2026). \href{https://arxiv.org/abs/2610.32717}{arXiv:2610.32717}.
+\bibitem{zorzi} A.~Zorzi, C.~M.~H. Figueiredo, R.~C.~S. Machado, L.~M. Zatesko and U.~S. Souza, Compositions, decompositions, and conformability for total coloring on power of cycle graphs, \emph{Discrete Appl. Math.} \textbf{323} (2022), 349--363. \href{https://doi.org/10.1016/j.dam.2021.06.012}{doi:10.1016/j.dam.2021.06.012}.
+\end{thebibliography}
+\end{document}
